@@ -1,356 +1,222 @@
-<!DOCTYPE html><html lang="pt-br" class="scroll-smooth"><head>    <!--     =======================================================================METADADOS E CONFIGURAÇÕES DE SEO EMPRESARIAIS
-    =======================================================================     -->    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">    <meta http-equiv="X-UA-Compatible" content="IE=edge">        <title>João Victor Barros das Merces | Software Engineer</title>        <meta name="description" content="Portfólio de João Victor Barros das Merces. Desenvolvedor de Software com foco em JavaScript, Python, C# e Inteligência Artificial.">    <meta name="keywords" content="João Victor, Desenvolvedor, Front-end, Back-end, Portfólio, Programador, JavaScript, React, Python, C#, Full Stack">    <meta name="author" content="João Victor Barros das Merces">    <meta name="theme-color" content="#f97316">
-    <!-- Open Graph / Redes Sociais -->    <meta property="og:type" content="website">    <meta property="og:title" content="João Victor Barros das Merces | Portfolio">    <meta property="og:description" content="Desenvolvedor de Software construindo soluções modernas, fluidas e inteligentes.">    <meta property="og:url" content="https://joaovictor.dev.br">    <meta property="og:image" content="https://avatars.githubusercontent.com/u/205098315?v=4">        <!-- Twitter Cards -->    <meta name="twitter:card" content="summary_large_image">    <meta name="twitter:title" content="João Victor Barros das Merces | Portfolio">    <meta name="twitter:description" content="Desenvolvedor de Software construindo soluções modernas, fluidas e inteligentes.">    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/205098315?v=4">
-    <!-- JSON-LD: SEO Estruturado -->    <script type="application/ld+json">    {      "@context": "https://schema.org",      "@type": "Person",      "name": "João Victor Barros das Merces",      "jobTitle": "Software Engineer",      "url": "https://joaovictor.dev.br",      "image": "https://avatars.githubusercontent.com/u/205098315?v=4",      "sameAs": [        "https://github.com/Joaovictoreth1",        "https://www.linkedin.com/in/joão-victor-68847733b"      ],      "knowsAbout": ["JavaScript", "Python", "C#", "Linux", "Web Development"]    }    </script>
-    <!--     =======================================================================    2. RECURSOS EXTERNOS E FONTES (PRECONNECT PARA PERFORMANCE)    =======================================================================     -->    <link rel="preconnect" href="https://fonts.googleapis.com">    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">        <!-- Tailwind CSS (via CDN) -->    <script src="https://cdn.tailwindcss.com"></script>        <!-- Lucide Icons -->    <script src="https://unpkg.com/lucide@latest"></script>
-    <!--     =======================================================================    3. ARQUITETURA CSS (DESIGN SYSTEM E HARDWARE ACCELERATION)    =======================================================================     -->    <style>        /* ---------------------------------------------------------------------           VARIÁVEIS DE TEMA GLOBAIS (DARK MODE DEFAULT)           --------------------------------------------------------------------- */        :root {            /* Cores de Fundo */            --bg: #05080d;            --bg2: #0c1018;            --bg3: #111827;                        /* Bordas */            --border: rgba(255, 255, 255, 0.08);            --border-accent: rgba(249, 115, 22, 0.4);                        /* Tipografia */            --text: #f1f5f9;            --text2: #94a3b8;                        /* Cores de Marca (Laranja/Roxo) */            --accent: #f97316;            --accent2: #fb923c;            --violet: #b5b2ff;            --violet2: #a78bfa;                        /* Efeitos de Brilho */            --glow: rgba(249, 115, 22, 0.2);            --glow-strong: rgba(249, 115, 22, 0.4);                        /* Utilitários */            --cursor-size: 32px;            --transition-smooth: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);        }
-        /* ---------------------------------------------------------------------           VARIÁVEIS DE TEMA (LIGHT MODE OVERRIDE)           --------------------------------------------------------------------- */        [data-theme="light"] {            --bg: #f8fafc;            --bg2: #ffffff;            --bg3: #f1f5f9;                        --border: rgba(0, 0, 0, 0.08);            --border-accent: rgba(37, 99, 235, 0.4);                        --text: #0f172a;            --text2: #64748b;                        --accent: #2563eb;            --accent2: #3b82f6;            --violet: #7c3aed;            --violet2: #6d28d9;                        --glow: rgba(37, 99, 235, 0.15);            --glow-strong: rgba(37, 99, 235, 0.3);        }
-        /* ---------------------------------------------------------------------           RESET E OTIMIZAÇÕES GLOBAIS           --------------------------------------------------------------------- */
-        *, *::before, *::after {            box-sizing: border-box;        }
-
-        body {            margin: 0;            padding: 0;            box-sizing: border-box;            cursor: none; /* Esconde cursor padrão do SO */            font-family: 'Inter', sans-serif;            background-color: var(--bg);            color: var(--text);            transition: background-color var(--transition-smooth), color var(--transition-smooth);            overflow-x: hidden;        }
-
-        html {            scroll-behavior: smooth;            -webkit-font-smoothing: antialiased;            -moz-osx-font-smoothing: grayscale;        }
-        /* Otimização de GPU (Aceleração de Hardware) */        .gpu-accelerated {            transform: translateZ(0);            will-change: transform, opacity;            backface-visibility: hidden;        }
-        /* ---------------------------------------------------------------------           CUSTOM CURSOR FÍSICO (ALTA PERFORMANCE)           --------------------------------------------------------------------- */        .custom-cursor-ring {            position: fixed;            top: 0;            left: 0;            width: var(--cursor-size);            height: var(--cursor-size);            border: 2px solid var(--accent);            border-radius: 50%;            pointer-events: none;            z-index: 99999;            /* margin negativa centra o cursor sem causar reflows de transform via CSS */            margin-left: calc(var(--cursor-size) / -2);            margin-top: calc(var(--cursor-size) / -2);            transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;            mix-blend-mode: exclusion;            will-change: transform;        }
-
-        .custom-cursor-dot {            position: fixed;            top: 0;            left: 0;            width: 6px;            height: 6px;            background-color: var(--accent);            border-radius: 50%;            pointer-events: none;            z-index: 99999;            margin-left: -3px;            margin-top: -3px;            will-change: transform;        }
-
-        .cursor-hovering {            width: 60px;            height: 60px;            margin-left: -30px;            margin-top: -30px;            background-color: rgba(255, 255, 255, 0.1);            border-color: transparent;            backdrop-filter: blur(2px);        }
-
-        @media (max-width: 1024px) { 
-            body { cursor: auto !important; }
-            .custom-cursor-ring, .custom-cursor-dot { display: none !important; }        }
-        /* ---------------------------------------------------------------------           EFEITOS AMBIENTAIS E CANVAS           --------------------------------------------------------------------- */        #scroll-progress {            position: fixed;            top: 0;            left: 0;            height: 3px;            background: linear-gradient(90deg, var(--accent), var(--violet));            z-index: 200;            width: 0%;            will-change: width;        }
-
-        #particles-canvas {            position: fixed;            inset: 0;            width: 100vw;            height: 100vh;            pointer-events: none;            z-index: 0;            will-change: transform;        }
-
-        [data-theme="light"] #particles-canvas {            opacity: 0.15;        }
-
-        .bottom-glow {            position: absolute;            bottom: 0;            left: 50%;            transform: translateX(-50%) translateZ(0);            width: 100vw;            max-width: 900px;            height: 400px;            background: radial-gradient(ellipse at 50% 100%, rgba(249, 115, 22, 0.12) 0%, rgba(167, 139, 250, 0.05) 40%, transparent 70%);            pointer-events: none;            will-change: opacity;        }
-
-        [data-theme="light"] .bottom-glow {            background: radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.1) 0%, transparent 70%);        }
-        /* ---------------------------------------------------------------------           NAVBAR (HEADER)           --------------------------------------------------------------------- */        #navbar {            position: fixed;            top: 0;            left: 0;            right: 0;            z-index: 100;            padding: 1.5rem 5%;            display: flex;            justify-content: space-between;            align-items: center;            transition: padding 0.3s ease, background-color 0.3s ease, backdrop-filter 0.3s ease;            will-change: padding, background-color;        }
-
-        #navbar.scrolled {            background-color: rgba(5, 8, 13, 0.85);            backdrop-filter: blur(16px);            -webkit-backdrop-filter: blur(16px);            border-bottom: 1px solid var(--border);            padding: 1rem 5%;        }
-
-        [data-theme="light"] #navbar.scrolled {            background-color: rgba(248, 250, 252, 0.9);        }
-
-        .nav-logo {            font-family: 'Sora', sans-serif;            font-weight: 800;            font-size: 1.5rem;            color: var(--text);            text-decoration: none;            letter-spacing: -0.03em;        }
-
-        .nav-logo span {            color: var(--accent);        }
-
-        .nav-links {            display: flex;            gap: 2rem;            list-style: none;        }
-
-        .nav-links a {            color: var(--text2);            text-decoration: none;            font-size: 0.9rem;            font-weight: 500;            font-family: 'Sora', sans-serif;            transition: color 0.3s ease;            position: relative;            padding: 0.5rem 0;        }
-
-        .nav-links a::after {            content: '';            position: absolute;            bottom: 0;            left: 0;            width: 0;            height: 2px;            background-color: var(--accent);            transition: width 0.3s ease;        }
-
-        .nav-links a:hover, .nav-links a.active {            color: var(--text);        }
-
-        .nav-links a:hover::after, .nav-links a.active::after {            width: 100%;        }
-
-        .nav-controls {            display: flex;            gap: 0.75rem;            align-items: center;        }
-
-        .control-btn {            background-color: rgba(255, 255, 255, 0.05);            border: 1px solid var(--border);            border-radius: 8px;            padding: 0.5rem;            cursor: none;            color: var(--text);            font-size: 0.85rem;            font-weight: 600;            display: flex;            align-items: center;            justify-content: center;            width: 40px;            height: 40px;            transition: all 0.2s ease;            font-family: 'Sora', sans-serif;            backdrop-filter: blur(8px);        }
-
-        .control-btn.lang-btn {            width: auto;            padding: 0.5rem 1rem;        }
-
-        .control-btn:hover {            background-color: rgba(255, 255, 255, 0.1);            transform: translateY(-2px);            border-color: var(--accent);            color: var(--accent);        }
-
-        [data-theme="light"] .control-btn {            background-color: var(--bg3);        }
-
-        #theme-toggle .sun-icon { display: none; }        [data-theme="light"] #theme-toggle .sun-icon { display: block; }        [data-theme="light"] #theme-toggle .moon-icon { display: none; }
-
-        .hamburger {            display: none;            flex-direction: column;            justify-content: space-between;            width: 30px;            height: 20px;            background: none;            border: none;            padding: 0;            z-index: 105;        }
-
-        .hamburger span {            display: block;            width: 100%;            height: 2px;            background-color: var(--text);            border-radius: 2px;            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);        }
-
-        .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }        .hamburger.active span:nth-child(2) { opacity: 0; }        .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
-        /* ---------------------------------------------------------------------           HERO SECTION           --------------------------------------------------------------------- */        .hero {            min-height: 100vh;            display: flex;            align-items: center;            position: relative;            overflow: hidden;            padding-top: 80px;        }
-
-        .hero-content {            position: relative;            z-index: 10;            width: 100%;            max-width: 1280px;            margin: 0 auto;            padding: 4rem 5%;            display: grid;            grid-template-columns: 1.1fr 0.9fr;            gap: 4rem;            align-items: center;        }
-
-        .hero-badge {            display: inline-flex;            align-items: center;            gap: 0.6rem;            background-color: rgba(255, 255, 255, 0.03);            border: 1px solid var(--border);            color: var(--text2);            padding: 0.5rem 1.25rem;            border-radius: 50px;            font-size: 0.8rem;            font-weight: 600;            font-family: 'Sora', sans-serif;            letter-spacing: 0.05em;            margin-bottom: 1.5rem;            backdrop-filter: blur(8px);        }
-
-        .hero-badge::before {            content: '';            width: 8px;            height: 8px;            background-color: var(--success);            border-radius: 50%;            box-shadow: 0 0 8px var(--success);            animation: pulse-dot 2s infinite;        }
-
-        @keyframes pulse-dot {            0%, 100% { opacity: 1; transform: scale(1); }            50% { opacity: 0.5; transform: scale(1.2); }        }
-
-        .gradient-title {            font-family: 'Sora', sans-serif;            background: linear-gradient(180deg, var(--text) 0%, var(--text2) 100%);            -webkit-background-clip: text;            -webkit-text-fill-color: transparent;            background-clip: text;        }
-
-        .gradient-orange {            background: linear-gradient(135deg, var(--accent), var(--accent2), #fbbf24);            background-size: 200% auto;            -webkit-background-clip: text;            -webkit-text-fill-color: transparent;            background-clip: text;            animation: grad-shift 5s ease infinite;        }
-
-        @keyframes grad-shift {            0% { background-position: 0% 50%; }            50% { background-position: 100% 50%; }            100% { background-position: 0% 50%; }        }
-
-        .hero-title {            font-size: clamp(2.5rem, 5vw, 4.5rem);            font-weight: 800;            line-height: 1.1;            margin-bottom: 1rem;            letter-spacing: -0.03em;        }
-
-        .hero-subtitle {            font-family: 'Sora', sans-serif;            font-size: clamp(1.1rem, 2vw, 1.3rem);            color: var(--text2);            font-weight: 400;            margin-bottom: 2.5rem;            line-height: 1.6;            max-width: 550px;        }
-
-        .btn-group {            display: flex;            gap: 1rem;            flex-wrap: wrap;        }
-
-        .btn {            display: inline-flex;            align-items: center;            justify-content: center;            gap: 0.6rem;            padding: 0.8rem 1.8rem;            border-radius: 12px;            font-weight: 600;            font-size: 0.95rem;            text-decoration: none;            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);            cursor: none;            border: none;            font-family: 'Sora', sans-serif;            position: relative;            overflow: hidden;        }
-
-        .btn-primary {            background-color: var(--accent);            color: #fff;            box-shadow: 0 4px 15px var(--glow);        }
-
-        .btn-primary:hover {            background-color: var(--accent2);            transform: translateY(-3px);            box-shadow: 0 8px 25px var(--glow-strong);        }
-
-        .btn-outline {            background-color: rgba(255, 255, 255, 0.02);            color: var(--text);            border: 1px solid var(--border);            backdrop-filter: blur(8px);        }
-
-        .btn-outline:hover {            border-color: var(--accent);            color: var(--accent);            transform: translateY(-3px);            background-color: rgba(255, 255, 255, 0.05);        }
-        /* ---------------------------------------------------------------------           TERMINAL HACKER (ALINHADO COM <PRE>)           --------------------------------------------------------------------- */        .terminal-window {            background-color: rgba(12, 16, 24, 0.9);            border: 1px solid rgba(255, 255, 255, 0.1);            border-radius: 16px;            overflow: hidden;            backdrop-filter: blur(20px);            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);            display: flex;            flex-direction: column;            height: 450px;        }
-
-        [data-theme="light"] .terminal-window {            background-color: #1e293b;            border-color: rgba(0,0,0,0.2);            box-shadow: 0 30px 60px rgba(0,0,0,0.15);        }
-
-        .terminal-header {            background-color: rgba(0, 0, 0, 0.5);            padding: 0.8rem 1.2rem;            display: flex;            align-items: center;            border-bottom: 1px solid rgba(255, 255, 255, 0.05);            user-select: none;        }
-
-        .terminal-dots { display: flex; gap: 8px; }        .terminal-dots span { width: 12px; height: 12px; border-radius: 50%; }        .terminal-dots span:nth-child(1) { background-color: #ff5f56; }        .terminal-dots span:nth-child(2) { background-color: #ffbd2e; }        .terminal-dots span:nth-child(3) { background-color: #27c93f; }
-
-        .terminal-filename {            margin: 0 auto;            font-family: 'Fira Code', monospace;            font-size: 0.8rem;            color: #94a3b8;            transform: translateX(-24px);        }
-
-        .terminal-body {            padding: 1.5rem;            flex-grow: 1;            overflow-y: auto;            font-family: 'Fira Code', monospace;            font-size: 0.85rem;            line-height: 1.6;            color: #e2e8f0;            white-space: pre-wrap;            scrollbar-width: thin;            scrollbar-color: rgba(255,255,255,0.2) transparent;            text-align: left;        }
-
-        .terminal-body::-webkit-scrollbar { width: 6px; }        .terminal-body::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.2); border-radius: 10px; }
-
-        .term-keyword { color: #c678dd; font-weight: bold; }        .term-string { color: #98c379; }        .term-prop { color: #e06c75; }        .term-comment { color: #7f848e; font-style: italic; }        .term-func { color: #61afef; }        .term-number { color: #d19a66; }
-
-        .cursor-blink {            display: inline-block;            width: 8px;            height: 1.2em;            background-color: var(--accent);            vertical-align: text-bottom;            animation: blink 1s step-end infinite;            margin-left: 4px;        }
-
-        @keyframes blink { 50% { opacity: 0; } }
-        /* ---------------------------------------------------------------------           SEÇÕES GENÉRICAS           --------------------------------------------------------------------- */        .section { padding: 8rem 5%; position: relative; }        .container { max-width: 1280px; margin: 0 auto; }                .section-divider {            height: 1px;            background: linear-gradient(90deg, transparent, var(--border), transparent);            margin: 0 auto;            max-width: 1000px;        }
-
-        .section-header { text-align: center; margin-bottom: 5rem; }                .section-tag {            display: inline-flex;            align-items: center;            gap: 0.5rem;            color: var(--accent);            font-size: 0.85rem;            font-weight: 700;            font-family: 'Sora', sans-serif;            letter-spacing: 0.15em;            text-transform: uppercase;            margin-bottom: 1rem;            background-color: rgba(249, 115, 22, 0.1);            padding: 0.4rem 1rem;            border-radius: 50px;            border: 1px solid rgba(249, 115, 22, 0.2);        }
-
-        .section-title {            font-family: 'Sora', sans-serif;            font-size: clamp(2rem, 4vw, 3rem);            font-weight: 800;            letter-spacing: -0.03em;            margin-bottom: 1.5rem;        }
-
-        .section-subtitle {            font-size: 1.1rem;            color: var(--text2);            max-width: 600px;            margin: 0 auto;            line-height: 1.8;        }
-        /* ---------------------------------------------------------------------           SOBRE E FOTO DE PERFIL COM NEON 3D           --------------------------------------------------------------------- */        .about-grid {            display: grid;            grid-template-columns: 0.8fr 1.2fr;            gap: 5rem;            align-items: center;        }
-
-        .profile-wrapper {            position: relative;            width: 100%;            max-width: 350px;            margin: 0 auto;            aspect-ratio: 1/1;            display: flex;            align-items: center;            justify-content: center;        }
-
-        .profile-glow-ring {            position: absolute;            width: 104%;            height: 104%;            border-radius: 50%;            background: conic-gradient(                from 0deg,                var(--accent) 0deg,                transparent 90deg,                var(--violet2) 180deg,                transparent 270deg,                var(--accent) 360deg            );            animation: spin-ring 5s linear infinite;            z-index: 1;            filter: blur(12px);            opacity: 0.8;            will-change: transform;        }
-
-        @keyframes spin-ring { 100% { transform: rotate(360deg); } }
-
-        .profile-image-container {            position: relative;            width: 100%;            height: 100%;            border-radius: 50%;            background-color: var(--bg);            z-index: 2;            padding: 6px;            overflow: hidden;            display: flex;            align-items: center;            justify-content: center;            border: 2px solid var(--border);        }
-
-        .profile-image-container img {            width: 100%;            height: 100%;            object-fit: cover;            border-radius: 50%;            filter: contrast(1.1) grayscale(10%);            transition: transform 0.5s ease, filter 0.5s ease;            transform: rotate(0deg) scale(1);        }
-
-        .profile-wrapper:hover .profile-image-container img {            transform: scale(1.08) rotate(0deg);            filter: contrast(1) grayscale(0%);        }
-
-        .about-stats {            display: grid;            grid-template-columns: 1fr 1fr;            gap: 1rem;            margin-top: 2.5rem;        }
-
-        .stat-card {            background-color: rgba(255, 255, 255, 0.02);            border: 1px solid var(--border);            border-radius: 16px;            padding: 1.5rem;            text-align: center;            transition: all 0.3s ease;            backdrop-filter: blur(10px);        }
-
-        [data-theme="light"] .stat-card { background-color: var(--bg2); }
-
-        .stat-card:hover {            border-color: var(--border-accent);            transform: translateY(-5px);            box-shadow: 0 10px 30px rgba(0,0,0,0.1), 0 0 20px var(--glow);            background-color: rgba(249, 115, 22, 0.03);        }
-
-        .stat-number {            font-family: 'Sora', sans-serif;            font-size: 2.2rem;            font-weight: 800;            background: linear-gradient(135deg, var(--accent), var(--accent2));            -webkit-background-clip: text;            -webkit-text-fill-color: transparent;            margin-bottom: 0.2rem;        }
-
-        .stat-label {            font-size: 0.85rem;            color: var(--text2);            font-weight: 600;            text-transform: uppercase;            letter-spacing: 0.05em;        }
-        /* ---------------------------------------------------------------------           HABILIDADES E PROJETOS (GLASSMORPHISM CARDS)           --------------------------------------------------------------------- */        .skills-grid {            display: grid;            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));            gap: 1.5rem;        }
-
-        .skill-card {            background-color: rgba(255, 255, 255, 0.02);            border: 1px solid var(--border);            border-radius: 16px;            padding: 2rem 1.5rem;            text-align: center;            transition: all 0.3s ease;            position: relative;            overflow: hidden;            backdrop-filter: blur(10px);            display: flex;            flex-direction: column;            align-items: center;            transform-style: preserve-3d;        }
-
-        [data-theme="light"] .skill-card { background-color: var(--bg2); }
-
-        .skill-card::after {            content: '';            position: absolute;            inset: 0;            background: radial-gradient(circle at 50% 0%, var(--glow), transparent 70%);            opacity: 0;            transition: opacity 0.3s ease;            pointer-events: none;            z-index: 0;        }
-
-        .skill-card:hover {            border-color: var(--border-accent);            box-shadow: 0 15px 30px rgba(0,0,0,0.2), 0 0 20px var(--glow);        }
-
-        .skill-card:hover::after { opacity: 1; }
-
-        .skill-card img {            width: 55px;            height: 55px;            object-fit: contain;            margin-bottom: 1rem;            position: relative;            z-index: 1;            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));            transition: transform 0.3s ease;        }
-
-        .skill-card:hover img {            transform: scale(1.15) translateY(-5px);        }
-
-        .skill-card h3 {            font-weight: 600;            font-size: 0.95rem;            position: relative;            z-index: 1;            font-family: 'Sora', sans-serif;        }
-
-        /* Projetos */        .projects-grid {            display: grid;            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));            gap: 2rem;        }
-
-        .project-card {            background-color: rgba(255, 255, 255, 0.02);            border: 1px solid var(--border);            border-radius: 20px;            overflow: hidden;            transition: all 0.4s ease;            display: flex;            flex-direction: column;            backdrop-filter: blur(10px);            height: 100%;            transform-style: preserve-3d;            position: relative;        }
-
-        [data-theme="light"] .project-card { background-color: var(--bg2); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-
-        .project-card:hover {            border-color: var(--border-accent);            transform: translateY(-8px);            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px var(--glow);        }
-
-        .project-header {            padding: 1.5rem;            background-color: rgba(0, 0, 0, 0.2);            display: flex;            align-items: center;            justify-content: space-between;            border-bottom: 1px solid var(--border);            position: relative;            z-index: 2;        }
-
-        [data-theme="light"] .project-header { background-color: var(--bg3); }
-
-        .project-icon {            width: 48px;            height: 48px;            background-color: rgba(249, 115, 22, 0.1);            border: 1px solid rgba(249, 115, 22, 0.2);            border-radius: 12px;            display: flex;            align-items: center;            justify-content: center;            color: var(--accent);            flex-shrink: 0;            transition: transform 0.3s ease;        }
-
-        .project-card:hover .project-icon {            transform: scale(1.1) rotate(5deg);            background-color: var(--accent);            color: white;        }
-
-        .project-link {            width: 40px;            height: 40px;            background-color: rgba(255, 255, 255, 0.05);            border: 1px solid var(--border);            border-radius: 10px;            display: flex;            align-items: center;            justify-content: center;            color: var(--text2);            text-decoration: none;            transition: all 0.2s ease;        }
-
-        .project-link:hover {            color: white;            background-color: var(--accent);            border-color: var(--accent);            transform: translateY(-3px);        }
-
-        .project-body {            padding: 1.5rem;            flex: 1;            display: flex;            flex-direction: column;            position: relative;            z-index: 2;        }
-
-        .project-title {            font-family: 'Sora', sans-serif;            font-weight: 700;            font-size: 1.25rem;            margin-bottom: 0.75rem;            color: var(--text);        }
-
-        .project-desc {            color: var(--text2);            font-size: 0.95rem;            line-height: 1.7;            margin-bottom: 1.5rem;            flex: 1;        }
-
-        .project-tags {            display: flex;            flex-wrap: wrap;            gap: 0.5rem;            margin-top: auto;            padding-top: 1.5rem;            border-top: 1px solid var(--border);        }
-
-        .project-tag {            background-color: rgba(249, 115, 22, 0.08);            color: var(--accent2);            border: 1px solid rgba(249, 115, 22, 0.2);            padding: 0.3rem 0.8rem;            border-radius: 8px;            font-size: 0.75rem;            font-weight: 600;            font-family: 'Sora', sans-serif;        }
-        /* ---------------------------------------------------------------------           CONTATO E FORMULÁRIO           --------------------------------------------------------------------- */        .contact-grid {            display: grid;            grid-template-columns: 1fr 1.2fr;            gap: 4rem;            align-items: start;        }
-
-        .contact-card {            background-color: rgba(255, 255, 255, 0.02);            border: 1px solid var(--border);            border-radius: 16px;            padding: 1.25rem;            display: flex;            align-items: center;            gap: 1.25rem;            margin-bottom: 1rem;            transition: all 0.3s ease;            text-decoration: none;            color: var(--text);            width: 100%;            text-align: left;            backdrop-filter: blur(10px);        }
-
-        [data-theme="light"] .contact-card { background-color: var(--bg2); }
-
-        .contact-card:hover {            border-color: var(--border-accent);            transform: translateX(10px);            background-color: rgba(255, 255, 255, 0.05);            box-shadow: inset 4px 0 0 var(--accent);        }
-
-        .contact-icon {            width: 48px;            height: 48px;            background-color: rgba(249, 115, 22, 0.1);            border: 1px solid rgba(249, 115, 22, 0.2);            border-radius: 12px;            display: flex;            align-items: center;            justify-content: center;            color: var(--accent);            flex-shrink: 0;            transition: all 0.3s ease;        }
-
-        .contact-card:hover .contact-icon {            background-color: var(--accent);            color: white;        }
-
-        .svg-native {            width: 20px;            height: 20px;            fill: currentColor;        }
-
-        .svg-native-stroke {            width: 20px;            height: 20px;            fill: none;            stroke: currentColor;            stroke-width: 2;            stroke-linecap: round;            stroke-linejoin: round;        }
-
-        .contact-label {            font-size: 0.8rem;            color: var(--text2);            margin-bottom: 0.2rem;            text-transform: uppercase;            letter-spacing: 0.05em;            font-weight: 600;            font-family: 'Sora', sans-serif;        }
-
-        .contact-value {            font-weight: 500;            font-size: 1rem;            word-break: break-all;        }
-
-        .form-container {            background-color: rgba(12, 16, 24, 0.6);            border: 1px solid var(--border);            border-radius: 24px;            padding: 3rem 2.5rem;            backdrop-filter: blur(20px);        }
-
-        [data-theme="light"] .form-container {            background-color: var(--bg2);            box-shadow: 0 20px 40px rgba(0,0,0,0.05);        }
-
-        .form-control {            width: 100%;            background-color: rgba(255, 255, 255, 0.03);            border: 1px solid var(--border);            border-radius: 12px;            padding: 1rem 1.25rem;            color: var(--text);            font-family: 'Inter', sans-serif;            font-size: 1rem;            transition: all 0.3s ease;            outline: none;            margin-bottom: 1.5rem;        }
-
-        [data-theme="light"] .form-control {            background-color: var(--bg3);            border-color: rgba(0,0,0,0.1);        }
-
-        .form-control:focus {            border-color: var(--accent);            background-color: rgba(255, 255, 255, 0.05);            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);        }
-        /* ---------------------------------------------------------------------           ANIMAÇÕES CORE (REVEAL)           --------------------------------------------------------------------- */        .fade-in-up {            opacity: 0;            transform: translateY(40px);            transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);            will-change: opacity, transform;        }
-
-        .fade-in-up.visible {            opacity: 1;            transform: translateY(0);        }
-
-        .sec-a { background-color: var(--bg); }
-        .sec-b { background-color: var(--bg2); }
-        /* ---------------------------------------------------------------------           MEDIA QUERIES (RESPONSIVO)           --------------------------------------------------------------------- */        @media(max-width:1024px){            .hero-content { grid-template-columns: 1fr; text-align: center; }            .hero-badge { margin: 0 auto 1.5rem; }            .btn-group { justify-content: center; }            .terminal-window { max-width: 800px; margin: 0 auto; }            .about-grid { grid-template-columns: 1fr; gap: 3rem; }            .contact-grid { grid-template-columns: 1fr; }        }
-
-        @media(max-width:768px){            .section { padding: 6rem 1.5rem; }            .nav-links { display: none; }            .hamburger { display: flex; }            .nav-links.mobile-open {                display: flex; flex-direction: column; position: fixed;                top: 0; left: 0; right: 0; height: 100vh;                background-color: rgba(5,8,13,0.98); backdrop-filter: blur(20px);                justify-content: center; align-items: center; gap: 2.5rem; z-index: 99;            }            [data-theme="light"] .nav-links.mobile-open { background-color: rgba(248,250,252,0.98); }            .nav-links.mobile-open a { font-size: 1.5rem; font-weight: 700; }        }    </style></head><body>
-    <!-- FÍSICA E EFEITOS DE FUNDO (OTIMIZADOS PARA GPU) -->    <div class="ambient-light-container">        <div class="ambient-glow"></div>        <div class="ambient-glow-2"></div>    </div>        <!-- Canvas Pausa automaticamente quando fora da viewport -->    <canvas id="particles-canvas"></canvas>        <!-- Progresso de Scroll no Topo -->    <div id="scroll-progress"></div>
-
-    <!-- Cursors -->    <div class="custom-cursor-ring" id="cursor-ring"></div>
-    <div class="custom-cursor-dot" id="cursor-dot"></div>
-
-    <!-- =======================================================================         NAVBAR E CONTROLES (I18N)         ======================================================================= -->    <nav id="navbar">        <a href="#" class="nav-logo hover-target">JV<span>.</span>Code</a>                <ul class="nav-links" id="nav-links">            <li><a href="#about" class="hover-target" data-lang="navAbout">Sobre</a></li>            <li><a href="#skills" class="hover-target" data-lang="navSkills">Habilidades</a></li>            <li><a href="#projects" class="hover-target" data-lang="navProjects">Projetos</a></li>            <li><a href="#contact" class="hover-target" data-lang="navContact">Contato</a></li>        </ul>                <div class="nav-controls">            <!-- Tradutor Multinacional -->            <select id="lang-selector" class="control-btn lang-btn hover-target bg-transparent outline-none appearance-none font-bold">                <option value="pt" class="text-black">PT</option>                <option value="en" class="text-black">EN</option>                <option value="es" class="text-black">ES</option>            </select>
-
-            <button id="theme-toggle" class="control-btn hover-target" aria-label="Alternar tema">                <i data-lucide="sun" class="sun-icon w-4 h-4"></i>                <i data-lucide="moon" class="moon-icon w-4 h-4"></i>            </button>                        <button class="hamburger hover-target" id="hamburger" aria-label="Abrir menu">                <span></span><span></span><span></span>            </button>        </div>    </nav>
-
-    <!-- =======================================================================         HERO SECTION (COM TERMINAL <PRE>)         ======================================================================= -->    <section class="hero sec-a" id="home">        <div class="bottom-glow"></div>        <div class="hero-content">                        <div class="fade-in-up">                <div class="hero-badge" data-lang="heroWelcome">Engenheiro de Software Junior</div>                <h1 class="hero-title">                    <span data-lang="heroTitle1">Lógica pura,</span><br>                    <span class="gradient-orange" data-lang="heroTitle2">Arquitetura Sólida.</span>                </h1>                <p class="hero-subtitle" data-lang="heroDesc">                    Especialista em construir arquiteturas robustas no <strong>Back-end</strong> (Python/C#) e interfaces de alta performance no <strong>Front-end</strong> (JavaScript). Código limpo, sistemas escaláveis.                </p>                                <div class="btn-group">                    <a href="#projects" class="btn btn-primary hover-target">                        <i data-lucide="terminal" class="w-4 h-4"></i>                        <span data-lang="heroBtnWork">Ver Meus Projetos</span>                    </a>                    <a href="https://github.com/Joaovictoreth1" target="_blank" rel="noopener noreferrer" class="btn btn-outline hover-target">                        <svg class="svg-native w-4 h-4" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>                        GitHub                    </a>                </div>            </div>            <!-- Terminal Hacker Emulado usando <pre> para manter identação perfeita -->            <div class="fade-in-up tilt-card hover-target gpu-accelerated" style="transition-delay: 200ms;">                <div class="terminal-window">                    <div class="terminal-header">                        <div class="terminal-dots"><span></span><span></span><span></span></div>                        <div class="terminal-filename">jvbm_profile.js</div>                    </div>                    <pre class="terminal-body" id="terminal-content"></pre>                </div>            </div>
-        </div>    </section>
-    <div class="section-divider"></div>
-
-    <!-- =======================================================================         SOBRE MIM (FOTO RETA COM ANEL NEON GIRATÓRIO)         ======================================================================= -->    <section id="about" class="section sec-b">        <div class="container">            <div class="section-header fade-in-up">                <div class="section-tag" data-lang="sectionTagAbout">Quem sou eu</div>                <h2 class="section-title" data-lang="aboutTitle">Sobre Mim</h2>                <p class="section-subtitle" data-lang="aboutSubtitle">Conheça a minha jornada e a base metodológica do meu código.</p>            </div>                        <div class="about-grid">                                <!-- Container da Foto Protegido contra distorções -->                <div class="fade-in-up tilt-card hover-target gpu-accelerated">                    <div class="profile-wrapper">                        <!-- Anel Neon -->                        <div class="profile-glow-ring"></div>                        <!-- Máscara da Imagem Reta -->                        <div class="profile-image-container">                            <img src="https://avatars.githubusercontent.com/u/205098315?v=4" alt="João Victor Barros">                        </div>                    </div>                </div>                                <!-- Textos e Estatísticas Pessoais -->                <div class="fade-in-up" style="transition-delay: 200ms;">                    <div class="tag-pill mb-4 font-mono text-xs">System.out.println("Hello World!");</div>                    <h3 class="font-sora text-2xl font-bold mb-4 text-[var(--text)]" data-lang="aboutHeadline">Construindo o futuro digital.</h3>                                        <p class="text-[var(--text2)] text-[1rem] leading-relaxed mb-4" data-lang="aboutP1">                        Sou um desenvolvedor apaixonado por tecnologia. O meu foco é absorver conhecimentos em arquiteturas complexas e aplicá-los na construção de soluções de software elegantes, eficientes e escaláveis.                    </p>
-                    <p class="text-[var(--text2)] text-[1rem] leading-relaxed mb-8" data-lang="aboutP2">                        Estudo Análise e Desenvolvimento de Sistemas (UNICID) e Técnico em Informática (SENAC). Combino o rigor do Back-end com a fluidez do Front-end para entregar produtos completos.                    </p>
-
-                    <!-- Estatísticas Animadas -->                    <div class="about-stats">                        <div class="stat-card hover-target">                            <div class="stat-number stat-counter" data-target="15">0</div>                            <div class="stat-label" data-lang="statTech">Tecnologias</div>                        </div>                        <div class="stat-card hover-target">                            <div class="stat-number stat-counter" data-target="20">0</div>                            <div class="stat-label" data-lang="statAge">Anos de Idade</div>                        </div>                        <div class="stat-card hover-target">                            <div class="stat-number stat-counter" data-target="100">0</div>                            <div class="stat-label" data-lang="statDedication">% Clean Code</div>                        </div>                        <div class="stat-card hover-target">                            <div class="stat-number text-blue-500">∞</div>                            <div class="stat-label" data-lang="statCuriosity">Lógica</div>                        </div>                    </div>                </div>
-            </div>        </div>    </section>
-    <div class="section-divider"></div>
-
-    <!-- =======================================================================         TECH STACK (ALIMENTADO PELO MOCK DB COM ÍCONES OFICIAIS CDN)         ======================================================================= -->    <section id="skills" class="section sec-a">        <div class="container">            <div class="section-header fade-in-up">                <div class="section-tag" data-lang="sectionTagSkills">Dependencies</div>                <h2 class="section-title" data-lang="skillsTitle">Ecossistema de Domínio</h2>                <p class="section-subtitle" data-lang="skillsSubtitle">Linguagens, frameworks e ferramentas que utilizo no desenvolvimento diário.</p>            </div>                        <div class="skills-grid" id="skills-grid"></div>        </div>    </section>
-    <div class="section-divider"></div>
-
-    <!-- =======================================================================         PROJETOS / PORTFÓLIO         ======================================================================= -->    <section id="projects" class="section sec-b">        <div class="container">            <div class="section-header fade-in-up">                <div class="section-tag" data-lang="sectionTagProjects">Deployments</div>                <h2 class="section-title" data-lang="projectsTitle">Sistemas em Produção</h2>                <p class="section-subtitle" data-lang="projectsSubtitle">Aplicações reais, desenhadas com foco em arquitetura, performance e experiência de uso.</p>            </div>                        <div class="projects-grid" id="projects-grid"></div>        </div>    </section>
-    <div class="section-divider"></div>
-
-    <!-- =======================================================================         CONTATO E FORMULÁRIO (COM SVGS NATIVOS)         ======================================================================= -->    <section id="contact" class="section sec-a">        <div class="bottom-glow" style="transform: translateX(-50%) rotate(180deg); top:0; bottom:auto;"></div>        <div class="container">            <div class="section-header fade-in-up">                <div class="section-tag" data-lang="sectionTagContact">Networking</div>                <h2 class="section-title" data-lang="contactTitle">Estabelecer Conexão</h2>                <p class="section-subtitle" data-lang="contactSubtitle">Aberto a propostas de estágio, projetos de arquitetura e desenvolvimento full-stack.</p>            </div>                        <div class="contact-grid">                                <!-- Informações e Redes -->                <div class="fade-in-up">                    <button class="contact-card hover-target" id="emailButtonBox" style="border:none; text-align:left;">                        <div class="contact-icon">                            <svg class="svg-native-stroke" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>                        </div>                        <div>                            <div class="contact-label" data-lang="contactEmail">Email Principal</div>                            <div class="contact-value" style="font-family: var(--font-mono); font-size:0.9rem;">joaovictor.business2005@gmail.com</div>                        </div>                    </button>                                        <a href="https://www.linkedin.com/in/joão-victor-68847733b" target="_blank" rel="noopener noreferrer" class="contact-card hover-target">                        <div class="contact-icon" style="color: #0a66c2; background: rgba(10,102,194,0.1); border-color: rgba(10,102,194,0.2);">                            <svg class="svg-native" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>                        </div>                        <div>                            <div class="contact-label" data-lang="contactLinkedIn">Rede Profissional</div>                            <div class="contact-value font-mono">LinkedIn Profile</div>                        </div>                    </a>
-
-                    <a href="https://github.com/Joaovictoreth1" target="_blank" rel="noopener noreferrer" class="contact-card hover-target">                        <div class="contact-icon" style="color: #fff; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">                            <svg class="svg-native" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>                        </div>                        <div>                            <div class="contact-label" data-lang="contactGithub">Repositórios e Código</div>                            <div class="contact-value font-mono">@Joaovictoreth1</div>                        </div>                    </a>                </div>
-
-                <!-- Formulário UI -->                <div class="form-container fade-in-up hover-target gpu-accelerated" style="transition-delay: 200ms;">                    <h3 class="font-sora text-xl font-bold mb-6 text-[var(--text)]" data-lang="formTitle">Requisição POST de Contato</h3>                    <form id="contactForm">                        <div class="mb-4">                            <label class="block text-sm font-bold text-[var(--text2)] font-mono mb-2">{"nome": ""}</label>                            <input type="text" required placeholder="Seu Nome..." class="form-control hover-target font-mono">                        </div>                        <div class="mb-4">                            <label class="block text-sm font-bold text-[var(--text2)] font-mono mb-2">{"email": ""}</label>                            <input type="email" required placeholder="dev@empresa.com" class="form-control hover-target font-mono">                        </div>                        <div class="mb-6">                            <label class="block text-sm font-bold text-[var(--text2)] font-mono mb-2">{"mensagem": ""}</label>                            <textarea required rows="4" placeholder="Descrição do projeto ou vaga..." class="form-control hover-target font-mono resize-none"></textarea>                        </div>                        <button type="submit" class="btn btn-primary w-full justify-center py-4">                            <span id="submit-btn-text" data-lang="formBtn">Executar Fetch()</span>                            <i data-lucide="send" id="submit-btn-icon" class="w-4 h-4 ml-2"></i>                        </button>                        <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl text-left font-mono text-sm border bg-[rgba(86,217,149,0.1)] text-[var(--success)] border-[var(--success)]">                            [Status 201]: Criado com sucesso.                        </div>                    </form>                </div>
-            </div>        </div>    </section>
-
-    <!-- =======================================================================         FOOTER INSTITUCIONAL         ======================================================================= -->    <footer>        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 px-6">            <div class="text-center md:text-left">                <div class="font-sora font-extrabold text-xl text-[var(--text)] mb-2">JV<span class="text-[var(--accent)]">.</span>Code</div>                <p class="text-[var(--text2)] text-sm" data-lang="footerDesc">Arquitetura de Software Sustentável.</p>            </div>                        <div class="text-center text-[var(--text2)] text-xs font-mono">                <p>System.out.println("© 2026 João Victor. Todos os direitos reservados.");</p>                <p class="text-[var(--success)] mt-1">Status: All Nodes Operational.</p>            </div>                        <div class="flex gap-4 interactive">                <a href="https://github.com/Joaovictoreth1" target="_blank" aria-label="GitHub" class="w-10 h-10 rounded-full border border-[var(--border)] bg-[rgba(255,255,255,0.03)] flex items-center justify-center text-[var(--text2)] hover:text-white hover:border-white transition-all">                    <svg class="svg-native w-4 h-4" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>                </a>                <a href="https://www.linkedin.com/in/joão-victor-68847733b" target="_blank" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-[var(--border)] bg-[rgba(255,255,255,0.03)] flex items-center justify-center text-[var(--text2)] hover:text-[#0a66c2] hover:border-[#0a66c2] transition-all">                    <svg class="svg-native w-4 h-4" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>                </a>            </div>        </div>    </footer>
-
-    <!-- MODAL EMAIL (COPY TO CLIPBOARD) -->    <div id="emailModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[1000] opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center">        <div class="bg-[var(--bg2)] border border-[var(--border-accent)] rounded-2xl p-8 max-w-sm w-[90%] text-center transform scale-95 transition-transform duration-300 shadow-2xl">            <div class="w-16 h-16 bg-[var(--glow)] text-[var(--accent)] rounded-full flex items-center justify-center mx-auto mb-4">                <i data-lucide="mail" class="w-8 h-8"></i>            </div>            <h3 class="font-sora text-xl font-bold mb-2">Contato Direto</h3>            <p class="text-[var(--text2)] text-sm mb-6" data-lang="modalSubtitle">Copie o endereço corporativo abaixo:</p>            <div class="bg-[rgba(0,0,0,0.2)] border border-[var(--border)] rounded-lg p-3 font-mono text-[var(--accent2)] text-sm mb-6 select-all" id="modalEmailText">                joaovictor.business2005@gmail.com            </div>            <div class="flex gap-3">                <button class="btn btn-outline w-1/2 justify-center py-2 text-sm" id="closeModalBtn">Fechar</button>                <button class="btn btn-primary w-1/2 justify-center py-2 text-sm" id="copyEmailBtn">Copiar</button>            </div>        </div>    </div>
-
-    <!--     =======================================================================    JAVASCRIPT CORE ENGINE (ARQUITETURA, DADOS E PERFORMANCE)    ======================================================================= -->    <script>        lucide.createIcons();
-
-        const I18N = {            pt: {                navAbout: "Perfil", navSkills: "Ecossistema", navProjects: "Projetos", navContact: "Contato",                heroWelcome: "Software Engineer Junior", heroTitle1: "Lógica pura,", heroTitle2: "Arquitetura Sólida.",                heroDesc: "Especialista em construir arquiteturas robustas no Back-end (Python/C#) e interfaces de alta performance no Front-end (JavaScript). Código limpo, sistemas escaláveis.",                heroBtnWork: "Ver Meus Projetos",                sectionTagAbout: "Identidade", aboutTitle: "Sobre Mim", aboutSubtitle: "Conheça a base metodológica do meu código.",                aboutHeadline: "Engenharia orientada a soluções.",                aboutP1: "Sou movido pela curiosidade científica de entender como a engrenagem funciona por debaixo dos panos. Construo com base em lógicas complexas e padrões de projeto.",                aboutP2: "A cursar Análise e Desenvolvimento de Sistemas (UNICID) e Técnico em Informática (SENAC). O meu foco é resolver problemas combinando Back-end resiliente e Front-end otimizado.",                statTech: "Tecnologias", statAge: "Anos de Idade", statDedication: "% Clean Code", statCuriosity: "Lógica Absoluta",                sectionTagSkills: "Dependencies", skillsTitle: "Ferramentas de Domínio", skillsSubtitle: "As linguagens e frameworks que compõem meu stack principal.",                sectionTagProjects: "Deployments", projectsTitle: "Sistemas em Produção", projectsSubtitle: "Aplicações arquitetadas para performance e conversão.",                sectionTagContact: "Networking", contactTitle: "Estabelecer Conexão", contactSubtitle: "Aberto a projetos de arquitetura e desenvolvimento full-stack.",                contactEmail: "Email Principal", contactLinkedIn: "Rede Profissional", contactGithub: "Repositórios e Código",                formTitle: "Requisição POST", formBtn: "Executar Fetch()",                footerDesc: "Arquitetura de Software Sustentável.", modalSubtitle: "Copie o endereço corporativo abaixo:"            },            en: {                navAbout: "Profile", navSkills: "Ecosystem", navProjects: "Deployments", navContact: "Contact",                heroWelcome: "Junior Software Engineer", heroTitle1: "Pure Logic,", heroTitle2: "Solid Architecture.",                heroDesc: "Specialist in building robust Back-end (Python/C#) architectures and high-performance Front-end (JavaScript) interfaces. Clean code, scalable systems.",                heroBtnWork: "View My Projects",                sectionTagAbout: "Identity", aboutTitle: "About Me", aboutSubtitle: "Get to know the methodological basis of my code.",                aboutHeadline: "Solutions-oriented engineering.",                aboutP1: "I'm driven by the scientific curiosity of understanding how the gears work under the hood. I build based on complex logic and design patterns.",                aboutP2: "Studying Systems Analysis and Development (UNICID) and IT Technician (SENAC). My focus is solving problems combining resilient Back-end and optimized Front-end.",                statTech: "Technologies", statAge: "Years Old", statDedication: "% Clean Code", statCuriosity: "Absolute Logic",                sectionTagSkills: "Dependencies", skillsTitle: "Domain Tools", skillsSubtitle: "The languages and frameworks that make up my main stack.",                sectionTagProjects: "Deployments", projectsTitle: "Systems in Production", projectsSubtitle: "Applications architected for performance and conversion.",                sectionTagContact: "Networking", contactTitle: "Establish Connection", contactSubtitle: "Open to architecture projects and full-stack development.",                contactEmail: "Main Email", contactLinkedIn: "Professional Network", contactGithub: "Repositories & Code",                formTitle: "POST Request", formBtn: "Execute Fetch()",                footerDesc: "Sustainable Software Architecture.", modalSubtitle: "Copy the corporate address below:"            },            es: {                navAbout: "Perfil", navSkills: "Ecosistema", navProjects: "Proyectos", navContact: "Contacto",                heroWelcome: "Ingeniero de Software Junior", heroTitle1: "Lógica pura,", heroTitle2: "Arquitectura Sólida.",                heroDesc: "Especialista en construir arquitecturas robustas en Back-end (Python/C#) e interfaces de alto rendimiento en Front-end (JavaScript). Código limpio, sistemas escalables.",                heroBtnWork: "Ver Mis Proyectos",                sectionTagAbout: "Identidad", aboutTitle: "Sobre Mí", aboutSubtitle: "Conozca la base metodológica de mi código.",                aboutHeadline: "Ingeniería orientada a soluciones.",                aboutP1: "Me impulsa la curiosidad científica de entender cómo funcionan los engranajes bajo el capó. Construyo en base a lógicas complejas y patrones de diseño.",                aboutP2: "Estudiando Análisis y Desarrollo de Sistemas (UNICID) y Técnico en Informática (SENAC). Mi enfoque es resolver problemas combinando Back-end resiliente y Front-end optimizado.",                statTech: "Tecnologías", statAge: "Años de Edad", statDedication: "% Clean Code", statCuriosity: "Lógica Absoluta",                sectionTagSkills: "Dependencias", skillsTitle: "Herramientas de Dominio", skillsSubtitle: "Los lenguajes y frameworks que componen mi stack principal.",                sectionTagProjects: "Implementaciones", projectsTitle: "Sistemas en Producción", projectsSubtitle: "Aplicaciones diseñadas para rendimiento y conversión.",                sectionTagContact: "Redes", contactTitle: "Establecer Conexión", contactSubtitle: "Abierto a proyectos de arquitectura y desarrollo full-stack.",                contactEmail: "Correo Principal", contactLinkedIn: "Red Profesional", contactGithub: "Repositorios y Código",                formTitle: "Petición POST", formBtn: "Ejecutar Fetch()",                footerDesc: "Arquitectura de Software Sostenible.", modalSubtitle: "Copie la dirección corporativa a continuación:"            }        };
-
-        const MOCK_DB = {            techStack: [                { id: "js", name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },                { id: "py", name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },                { id: "cs", name: "C#", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" },                { id: "jv", name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },                { id: "lx", name: "Linux OS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },                { id: "nd", name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },                { id: "re", name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },                { id: "ts", name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },                { id: "gt", name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },                { id: "sq", name: "SQL Server", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg" },                { id: "pg", name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },                { id: "hc", name: "HTML & CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" }            ],                        deployments: [                {                    id: "p1",                    title: { pt: "Mercado Bela Esperança", en: "Bela Esperança Market", es: "Mercado Bela Esperança" },                    description: {                        pt: "Plataforma completa de E-commerce. Arquitetura fluida com foco em conversão de vendas, carregamento ultrarrápido, banco de dados otimizado e catálogo dinâmico.",                        en: "Complete E-commerce platform. Fluid architecture focused on sales conversion, ultra-fast loading, optimized database and dynamic catalog.",                        es: "Plataforma completa de comercio electrónico. Arquitectura fluida centrada en la conversión de ventas, carga ultrarrápida, base de datos optimizada y catálogo dinámico."                    },                    tags: ["E-commerce", "Node.js", "SQL", "SEO"],                    url: "https://mercadobelaesperanca.shop"                },
-                {                    id: "p2",                    title: { pt: "CicloTech Online", en: "CicloTech Online", es: "CicloTech Online" },                    description: {                        pt: "Plataforma web inovadora voltada para soluções tecnológicas e ciclos de desenvolvimento sustentáveis.",                        en: "Innovative web platform focused on technological solutions and sustainable development cycles.",                        es: "Plataforma web innovadora centrada en soluciones tecnológicas y ciclos de desarrollo sostenibles."                    },                    tags: ["Web", "JavaScript", "Python", "UI/UX"],                    url: "https://ciclotech.online"                },
-                {                    id: "p3",                    title: { pt: "Minecraft Server & Plugin Architecture", en: "Minecraft Server & Plugin Architecture", es: "Minecraft Server & Plugin Architecture" },                    description: {                        pt: "Desenvolvimento de sistemas customizados e automações de infraestrutura para servidores de Minecraft utilizando Java e scripts de gerenciamento.",                        en: "Development of custom systems and infrastructure automation for Minecraft servers using Java and management scripts.",                        es: "Desarrollo de sistemas personalizados y automatización de infraestructura para servidores de Minecraft utilizando Java y scripts."                    },                    tags: ["Java", "Networking", "Plugins", "Linux"],                    url: "https://github.com/Joaovictoreth1"                },
-                {                    id: "p4",                    title: { pt: "CyberEdge Gym Platform", en: "CyberEdge Gym Platform", es: "Plataforma CyberEdge Gym" },                    description: {                        pt: "Landing page e painel avançado para academias baseado no conceito de Edge Computing. Implementa sistema offline-first e partículas dinâmicas no canvas.",                        en: "Landing page and advanced dashboard for gyms based on Edge Computing. Implements offline-first system and dynamic canvas particles.",                        es: "Página de destino y panel avanzado para gimnasios basados en Edge Computing. Implementa sistema offline-first y partículas dinámicas en canvas."                    },                    tags: ["Full Stack", "Edge Node", "Canvas API"],                    url: "https://cyberedgegym.shop"                },
-                {                    id: "p5",                    title: { pt: "Core API Architecture", en: "Core API Architecture", es: "Arquitectura Core API" },                    description: {                        pt: "Desenvolvimento de lógicas de negócio em Back-end utilizando C# e Python. Foco em RESTful, autenticação, tratamento de dados complexos e web scraping.",                        en: "Development of back-end business logic using C# and Python. Focus on RESTful, authentication, complex data processing and web scraping.",                        es: "Desarrollo de lógica de negocios en Back-end usando C# y Python. Enfoque en RESTful, autenticación, procesamiento de datos complejos y web scraping."                    },                    tags: ["Python", "C#", "Back-end", "Data Extraction"],                    url: "https://github.com/Joaovictoreth1"                }            ]        };
-
-        const AppState = {            mouseX: window.innerWidth / 2,            mouseY: window.innerHeight / 2        };
-
-        window.addEventListener('mousemove', (e) => {            AppState.mouseX = e.clientX;            AppState.mouseY = e.clientY;        }, { passive: true });
-
-        function initCursorPhysics() {            if (!window.matchMedia("(pointer: fine)").matches) return;                        const ring = document.querySelector('.custom-cursor-ring');            const dot = document.querySelector('.custom-cursor-dot');            if(!ring || !dot) return;
-
-            let ringX = AppState.mouseX, ringY = AppState.mouseY;            const ease = 0.2;             const animateCursor = () => {                ringX += (AppState.mouseX - ringX) * ease;                ringY += (AppState.mouseY - ringY) * ease;                                ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;                dot.style.transform  = `translate3d(${AppState.mouseX}px, ${AppState.mouseY}px, 0)`;                                requestAnimationFrame(animateCursor);            };            animateCursor();
-
-            window.addEventListener('mousedown', () => ring.classList.add('cursor-clicking'));            window.addEventListener('mouseup', () => ring.classList.remove('cursor-clicking'));                        document.addEventListener('mouseover', (e) => {                if(e.target.closest('.hover-target, a, button, input, textarea, select')) {                    ring.classList.add('cursor-hovering');                }            });            document.addEventListener('mouseout', (e) => {                if(e.target.closest('.hover-target, a, button, input, textarea, select')) {                    ring.classList.remove('cursor-hovering');                }            });        }
-
-        function init3DTiltCards() {            if (!window.matchMedia("(pointer: fine)").matches) return;
-
-            const cards = document.querySelectorAll('.tilt-card');                        cards.forEach(card => {                let rect;                                card.addEventListener('mouseenter', () => {                    rect = card.getBoundingClientRect();                    card.style.willChange = "transform";                }, { passive: true });                                card.addEventListener('mousemove', e => {                    if(!rect) rect = card.getBoundingClientRect();                                        const x = e.clientX - rect.left;                    const y = e.clientY - rect.top;                                        const centerX = rect.width / 2;                    const centerY = rect.height / 2;                                        const rotateX = ((y - centerY) / centerY) * -5;                    const rotateY = ((x - centerX) / centerX) * 5;                                        requestAnimationFrame(() => {                        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;                    });                }, { passive: true });                                card.addEventListener('mouseleave', () => {                    requestAnimationFrame(() => {                        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;                        card.style.willChange = "auto";                    });                });            });        }
-
-        function initMatrixEngine() {            const canvas = document.getElementById('particles-canvas');            if(!canvas) return;            const ctx = canvas.getContext('2d', { alpha: false });                        let width, height;            let drops = [];            let isRunning = false;            const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]()<>+-*^%$#@';                        const handleResize = () => {                width = canvas.width = window.innerWidth;                height = canvas.height = window.innerHeight;                const columns = Math.floor(width / 20);                drops = Array(columns).fill(0).map(() => Math.random() * -100);            };            window.addEventListener('resize', handleResize);            handleResize();
-
-            const drawFrame = () => {                if(!isRunning) return;                                const isLight = document.documentElement.getAttribute('data-theme') === 'light';                ctx.fillStyle = isLight ? 'rgba(241, 245, 249, 0.08)' : 'rgba(5, 8, 13, 0.08)';                ctx.fillRect(0, 0, width, height);                                const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--brand-primary') || '#f97316';                ctx.fillStyle = primaryColor;                ctx.font = '14px monospace';                ctx.textAlign = 'center';
-
-                for (let i = 0; i < drops.length; i++) {                    const text = chars[Math.floor(Math.random() * chars.length)];                    const x = i * 20;                    const y = drops[i] * 20;                                        ctx.fillText(text, x, y);                                        if (y > height && Math.random() > 0.975) {                        drops[i] = 0;                    }                    drops[i]++;                }                setTimeout(() => requestAnimationFrame(drawFrame), 50);            };
-
-            const observer = new IntersectionObserver((entries) => {                if(entries[0].isIntersecting) {                    isRunning = true;                    drawFrame();                } else {                    isRunning = false;                }            });            observer.observe(canvas);        }
-
-        function initTerminalTyping() {            const container = document.getElementById('terminal-content');            if(!container) return;                        const codePayload = `class SoftwareEngineer {    constructor() {        this.nome = "João Victor Barros";        this.idade = 20;        this.status = "Open to Work 🚀";    }
-
-    getStack() {        return {            backend: ["Python", "C#", "Node.js"],            frontend: ["JS", "HTML/CSS"],            infra: ["Linux", "Git", "SQL"]        };    }
-
-    execute() {        console.log("Compilando arquiteturas...");        return "System Online.";    }}
-
-const jvbm = new SoftwareEngineer();jvbm.execute();`;
-            let i = 0;            container.innerHTML = "";                        const typingEngine = setInterval(() => {                if (i < codePayload.length) {                    let subStr = codePayload.substring(0, i + 1);                                        subStr = subStr.replace(/(class|constructor|this|return|new|const)/g, '<span class="term-keyword">$1</span>');                    subStr = subStr.replace(/(("(?:\\"|[^"])*"))/g, '<span class="term-string">$1</span>');                    subStr = subStr.replace(/(console\.log)/g, '<span class="term-func">$1</span>');                                        container.innerHTML = subStr + '<span class="cursor-blink"></span>';                                        container.scrollTop = container.scrollHeight;                    i++;                } else {                    clearInterval(typingEngine);                }            }, 12);        }
-
-        function initStatCounters() {            const counterNodes = document.querySelectorAll('.stat-counter');                        const observer = new IntersectionObserver((entries) => {                entries.forEach(entry => {                    if (entry.isIntersecting) {                        const element = entry.target;                        const finalNumber = parseInt(element.getAttribute('data-target'));                        const durationMs = 2000;                        const increment = finalNumber / (durationMs / 16);                                                let currentNumber = 0;                                                const updateValue = () => {                            currentNumber += increment;                            if (currentNumber < finalNumber) {                                element.innerText = Math.ceil(currentNumber) + (finalNumber === 100 ? '%' : '+');                                requestAnimationFrame(updateValue);                            } else {                                element.innerText = finalNumber + (finalNumber === 100 ? '%' : '+');                            }                        };                        updateValue();                        observer.unobserve(element);                    }                });            }, { threshold: 0.5 });                        counterNodes.forEach(node => observer.observe(node));        }
-
-        const AppController = {            currentLocale: 'pt',
-
-            bootstrap: function() {                this.bindThemeAndLang();                this.renderComponents();                this.bindGlobalEvents();            },
-
-            renderComponents: function() {                const lang = this.currentLocale;
-
-                const skillsWrap = document.getElementById('skills-grid');                if(skillsWrap) {                    let htmlString = "";                    MOCK_DB.techStack.forEach((tech, index) => {                        htmlString += `                        <div class="skill-card hover-target tilt-card gpu-accelerated fade-in-up" style="transition-delay: ${index * 30}ms">                            <img src="${tech.icon}" alt="${tech.name} logo" loading="lazy">                            <h3 class="text-[var(--text)]">${tech.name}</h3>                        </div>`;                    });                    skillsWrap.innerHTML = htmlString;                }
-
-                const projWrap = document.getElementById('projects-grid');                if(projWrap) {                    let htmlString = "";                    MOCK_DB.deployments.forEach((proj, index) => {                        const tagsHTML = proj.tags.map(t => `<span class="project-tag">${t}</span>`).join('');                        htmlString += `                        <div class="project-card hover-target tilt-card gpu-accelerated fade-in-up" style="transition-delay: ${index * 100}ms">                            <div class="project-header">                                <div class="flex items-center gap-3">                                    <div class="project-icon">                                        <i data-lucide="server" class="w-6 h-6"></i>                                    </div>                                    <h3 class="project-title m-0 p-0 line-clamp-1">${proj.title[lang]}</h3>                                </div>                                <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit Project">                                    <i data-lucide="external-link" class="w-4 h-4"></i>                                </a>                            </div>                            <div class="project-body">                                <p class="project-desc">${proj.description[lang]}</p>                                <div class="project-tags">${tagsHTML}</div>                            </div>                        </div>`;                    });                    projWrap.innerHTML = htmlString;                }
-
-                lucide.createIcons();
-                this.resetRevealObserver();
-                setTimeout(init3DTiltCards, 200);            },
-
-            applyTranslations: function() {                const dict = I18N[this.currentLocale];                document.querySelectorAll('[data-lang]').forEach(node => {                    const key = node.getAttribute('data-lang');                    if (dict[key]) {                        node.innerHTML = dict[key];                    }                });            },
-
-            bindThemeAndLang: function() {                const langSel = document.getElementById('lang-selector');                if(langSel) {                    langSel.addEventListener('change', (e) => {                        this.currentLocale = e.target.value;                        this.applyTranslations();                        this.renderComponents();                    });                }
-
-                const themeBtn = document.getElementById('theme-toggle');                if(themeBtn) {                    themeBtn.addEventListener('click', () => {                        const isLight = document.documentElement.getAttribute('data-theme') === 'light';                        if(isLight) {                            document.documentElement.removeAttribute('data-theme');                        } else {                            document.documentElement.setAttribute('data-theme', 'light');                        }                    });                }            },
-
-            bindGlobalEvents: function() {                const emailBtn = document.getElementById('emailButtonBox');                const modal = document.getElementById('emailModal');                const closeBtn = document.getElementById('closeModalBtn');                const copyBtn = document.getElementById('copyEmailBtn');                const mailText = document.getElementById('modalEmailText');
-
-                if(emailBtn && modal) {                    emailBtn.addEventListener('click', () => {                        modal.classList.remove('opacity-0', 'pointer-events-none');                        modal.querySelector('div').classList.remove('scale-95');                        modal.querySelector('div').classList.add('scale-100');                    });                                        const closeModal = () => {                        modal.classList.add('opacity-0', 'pointer-events-none');                        modal.querySelector('div').classList.remove('scale-100');                        modal.querySelector('div').classList.add('scale-95');                    };
-
-                    closeBtn.addEventListener('click', closeModal);                    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
-
-                    copyBtn.addEventListener('click', () => {                        navigator.clipboard.writeText(mailText.innerText.trim()).then(() => {                            const original = copyBtn.innerText;                            copyBtn.innerText = "Copiado!";                            copyBtn.classList.replace('btn-primary', 'btn-outline');                            setTimeout(() => {                                copyBtn.innerText = original;                                copyBtn.classList.replace('btn-outline', 'btn-primary');                            }, 2000);                        });                    });                }
-
-                const frm = document.getElementById('contactForm');                if(frm) {                    frm.addEventListener('submit', e => {                        e.preventDefault();                        const btnText = document.getElementById('submit-btn-text');                        const icon = document.getElementById('submit-btn-icon');                        const fb = document.getElementById('form-feedback');                                                const original = btnText.innerText;                        btnText.innerText = "Processando...";                        icon.setAttribute('data-lucide', 'loader-2');                        icon.classList.add('animate-spin');                        lucide.createIcons();                                                setTimeout(() => {                            btnText.innerText = original;                            icon.setAttribute('data-lucide', 'send');                            icon.classList.remove('animate-spin');                            lucide.createIcons();                                                        frm.reset();                            fb.classList.remove('hidden');                                                        setTimeout(() => { fb.classList.add('hidden'); }, 5000);                        }, 1200);                    });                }
-
-                const nav = document.getElementById('navbar');                const prog = document.getElementById('scroll-progress');                                window.addEventListener('scroll', () => {                    if (window.scrollY > 60) nav.classList.add('scrolled');                    else nav.classList.remove('scrolled');                                        const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;                    prog.style.width = scrollPercent + '%';                }, { passive: true });                                const burger = document.getElementById('hamburger');                const navLinks = document.getElementById('nav-links');                if(burger && navLinks) {                    burger.addEventListener('click', () => {                        burger.classList.toggle('active');                        navLinks.classList.toggle('hidden');                        navLinks.classList.toggle('mobile-open');                    });                                        navLinks.querySelectorAll('a').forEach(a => {                        a.addEventListener('click', () => {                            burger.classList.remove('active');                            navLinks.classList.remove('mobile-open');                            navLinks.classList.add('hidden');                        });                    });                }            },
-
-            resetRevealObserver: function() {                const observer = new IntersectionObserver((entries) => {                    entries.forEach(entry => {                        if(entry.isIntersecting) {                            entry.target.classList.add('visible');                            observer.unobserve(entry.target);                        }                    });                }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-                document.querySelectorAll('.fade-in-up').forEach(node => observer.observe(node));            }        };
-
-        document.addEventListener('DOMContentLoaded', () => {            AppController.bootstrap();
-
-            setTimeout(() => {                initCursorPhysics();                initMatrixEngine();                initTerminalTyping();                initStatCounters();            }, 300);        });
-    </script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>João Victor Barros das Merces — Desenvolvedor de Software</title>
+  <meta name="description" content="Portfólio de João Victor Barros das Merces. Projetos de desenvolvimento de software com JavaScript, Python e C#.">
+  <meta name="author" content="João Victor Barros das Merces">
+  <link rel="canonical" href="https://joaovictor.dev.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://joaovictor.dev.br/">
+  <meta property="og:title" content="João Victor Barros das Merces — Desenvolvedor de Software">
+  <meta property="og:description" content="Conheça meus projetos de front-end, back-end e infraestrutura.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/205098315?v=4">
+  <meta property="og:image:alt" content="Foto de João Victor Barros das Merces">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "João Victor Barros das Merces",
+      "jobTitle": "Desenvolvedor de Software",
+      "url": "https://joaovictor.dev.br/",
+      "image": "https://avatars.githubusercontent.com/u/205098315?v=4",
+      "sameAs": [
+        "https://github.com/Joaovictoreth1",
+        "https://www.linkedin.com/in/jo%C3%A3o-victor-68847733b"
+      ],
+      "knowsAbout": ["JavaScript", "Python", "C#", "Linux", "Desenvolvimento Web"]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#home"><span aria-hidden="true">JV</span> jv<span class="wordmark-dot">.</span>code</a>
+      <button class="control menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="nav" aria-label="Navegação principal" data-label-en="Main navigation" data-label-es="Navegación principal">
+        <a href="#projects" data-en="Projects" data-es="Proyectos">Projetos</a>
+        <a href="#about" data-en="About" data-es="Sobre mí">Sobre mim</a>
+        <a href="#skills" data-en="Skills" data-es="Tecnologías">Tecnologias</a>
+        <a href="#contact" data-en="Contact" data-es="Contacto">Contato</a>
+      </nav>
+      <div class="controls">
+        <select class="control" id="language" aria-label="Idioma" data-label-en="Language" data-label-es="Idioma" hidden>
+          <option value="pt-BR" lang="pt-BR">PT</option>
+          <option value="en" lang="en">EN</option>
+          <option value="es" lang="es">ES</option>
+        </select>
+        <button class="control theme-toggle" id="theme-toggle" type="button" aria-label="Tema claro" aria-pressed="false" data-label-en="Light theme" data-label-es="Tema claro" hidden>
+          <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2m0-15.6-2 2M6.2 17.8l-2 2"/></svg>
+          <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span data-en="Open to opportunities" data-es="Abierto a oportunidades">Aberto a oportunidades</span></p>
+        <p class="hero-name">João Victor Barros das Merces</p>
+        <h1 id="hero-title">
+          <span data-en="Pure logic." data-es="Lógica pura.">Lógica pura.</span>
+          <em data-en="Solid architecture." data-es="Arquitectura sólida.">Arquitetura sólida.</em>
+        </h1>
+        <p class="intro" data-en="Junior software engineer. I build back-end systems with Python and C#, and fast interfaces with JavaScript." data-es="Ingeniero de software júnior. Desarrollo sistemas back-end con Python y C# e interfaces rápidas con JavaScript.">Engenheiro de software júnior. Construo sistemas de back-end com Python e C# e interfaces rápidas com JavaScript.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects"><span data-en="Explore projects" data-es="Explorar proyectos">Explorar projetos</span><span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="https://github.com/Joaovictoreth1">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>jvbm_profile.js</span><span>JS</span></div>
+        <pre><code><span class="code-key">const</span> profile = {
+  <span class="code-prop">name</span>: <span class="code-string">"João Victor"</span>,
+  <span class="code-prop">backend</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"C#"</span>],
+  <span class="code-prop">frontend</span>: [<span class="code-string">"JavaScript"</span>, <span class="code-string">"React"</span>],
+  <span class="code-prop">tools</span>: [<span class="code-string">"Linux"</span>, <span class="code-string">"Git"</span>, <span class="code-string">"SQL"</span>]
+};</code></pre>
+        <div class="terminal-footer"><span aria-hidden="true">›</span> <span data-en="Ready for the next challenge" data-es="Listo para el próximo reto">Pronto para o próximo desafio</span><span class="terminal-cursor" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="section-index">01</span><span data-en="Portfolio" data-es="Portafolio">Portfólio</span></p>
+        <h2 id="projects-title" data-en="Selected projects" data-es="Proyectos seleccionados">Projetos selecionados</h2>
+        <p data-en="From web interfaces to APIs and infrastructure." data-es="De las interfaces web a las API y la infraestructura.">De interfaces web a APIs e infraestrutura.</p>
+      </div>
+      <div class="project-tools" id="project-tools" hidden>
+        <div class="filters" role="group" aria-label="Filtrar projetos" data-label-en="Filter projects" data-label-es="Filtrar proyectos">
+          <button type="button" data-filter="all" aria-pressed="true" data-en="All" data-es="Todos">Todos</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Back-end</button>
+          <button type="button" data-filter="infra" aria-pressed="false" data-en="Infrastructure" data-es="Infraestructura">Infraestrutura</button>
+        </div>
+        <p id="project-count" class="project-count" role="status"></p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card market" data-category="web">
+          <div class="project-visual" aria-hidden="true"><span>01 / WEB</span><strong>BE<span>.</span></strong><span>COMMERCE</span></div>
+          <div class="project-body">
+            <h3>Mercado Bela Esperança</h3>
+            <p data-en="E-commerce platform with a dynamic catalog, focused on loading speed and sales conversion." data-es="Plataforma de comercio electrónico con catálogo dinámico, enfocada en la velocidad de carga y la conversión.">Plataforma de e-commerce com catálogo dinâmico, pensada para carregar rápido e facilitar as compras.</p>
+            <ul class="tags"><li>E-commerce</li><li>Node.js</li><li>SQL</li><li>SEO</li></ul>
+            <div class="project-links"><a href="https://mercadobelaesperanca.shop"><span data-en="Visit Mercado" data-es="Visitar Mercado">Visitar Mercado</span> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project-card cycle" data-category="web">
+          <div class="project-visual" aria-hidden="true"><span>02 / WEB</span><strong>CT<span>.</span></strong><span>CIRCULAR</span></div>
+          <div class="project-body">
+            <h3>CicloTech Online</h3>
+            <p data-en="Web platform for reverse logistics, reconditioning and the responsible disposal of electronic equipment." data-es="Plataforma web para logística inversa, reacondicionamiento y eliminación responsable de equipos electrónicos.">Plataforma web para logística reversa, recondicionamento e descarte responsável de equipamentos eletrônicos.</p>
+            <ul class="tags"><li>Web</li><li>JavaScript</li><li>Python</li><li>UI/UX</li></ul>
+            <div class="project-links">
+              <a href="https://ciclotech.online"><span data-en="Visit CicloTech" data-es="Visitar CicloTech">Visitar CicloTech</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Joaovictoreth1/Ciclotech"><span data-en="CicloTech source" data-es="Código de CicloTech">Código do CicloTech</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card gym" data-category="web">
+          <div class="project-visual" aria-hidden="true"><span>03 / WEB</span><strong>CE<span>.</span></strong><span>OFFLINE FIRST</span></div>
+          <div class="project-body">
+            <h3>CyberEdge Gym Platform</h3>
+            <p data-en="Landing page and dashboard for gyms, with an offline-first approach and Canvas animations." data-es="Página de destino y panel para gimnasios, con enfoque offline-first y animaciones en Canvas.">Landing page e painel para academias, com abordagem offline-first e animações em Canvas.</p>
+            <ul class="tags"><li>Full stack</li><li>Edge Node</li><li>Canvas API</li></ul>
+            <div class="project-links">
+              <a href="https://cyberedgegym.shop"><span data-en="Visit CyberEdge" data-es="Visitar CyberEdge">Visitar CyberEdge</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Joaovictoreth1/Cyberedgegym"><span data-en="CyberEdge source" data-es="Código de CyberEdge">Código do CyberEdge</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card minecraft" data-category="infra">
+          <div class="project-visual" aria-hidden="true"><span>04 / INFRA</span><strong>MC<span>.</span></strong><span>SERVER &amp; PLUGINS</span></div>
+          <div class="project-body">
+            <h3>Minecraft Server &amp; Plugin Architecture</h3>
+            <p data-en="Custom systems and infrastructure automation for Minecraft servers, using Java and management scripts." data-es="Sistemas personalizados y automatización de infraestructura para servidores de Minecraft con Java y scripts de gestión.">Sistemas personalizados e automação de infraestrutura para servidores de Minecraft com Java e scripts de gerenciamento.</p>
+            <ul class="tags"><li>Java</li><li>Networking</li><li>Plugins</li><li>Linux</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/Joaovictoreth1/site-minecraft"><span data-en="Related Minecraft repository" data-es="Repositorio relacionado de Minecraft">Repositório relacionado a Minecraft</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card api" data-category="backend">
+          <div class="project-visual" aria-hidden="true"><span>05 / BACK-END</span><strong>API<span>.</span></strong><span>REST</span></div>
+          <div class="project-body">
+            <h3>Core API Architecture</h3>
+            <p data-en="Back-end business logic in C# and Python, focused on REST APIs, authentication, data processing and web scraping." data-es="Lógica de negocio en back-end con C# y Python, centrada en API REST, autenticación, procesamiento de datos y web scraping.">Lógica de negócio em back-end com C# e Python, com foco em APIs REST, autenticação, processamento de dados e web scraping.</p>
+            <ul class="tags"><li>Python</li><li>C#</li><li>Back-end</li><li>Data Extraction</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/Joaovictoreth1/PYTHON-BACKEND"><span data-en="Related Python API" data-es="API relacionada en Python">API relacionada em Python</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell about" id="about" aria-labelledby="about-title">
+      <div class="portrait" data-reveal>
+        <img src="./assets/joao-victor.webp" width="460" height="460" loading="lazy" decoding="async" alt="Foto de João Victor Barros das Merces" data-alt-en="Portrait of João Victor Barros das Merces" data-alt-es="Foto de João Victor Barros das Merces">
+        <div><strong>João Victor</strong><span data-en="Software development" data-es="Desarrollo de software">Desenvolvimento de software</span></div>
+      </div>
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="section-index">02</span><span data-en="Profile" data-es="Perfil">Perfil</span></p>
+        <h2 id="about-title" data-en="About me" data-es="Sobre mí">Sobre mim</h2>
+        <p data-en="I’m curious about how software works under the hood. I like studying complex architectures and applying what I learn to build software that is efficient and can grow." data-es="Me interesa entender cómo funciona el software por dentro. Me gusta estudiar arquitecturas complejas y aplicar lo aprendido para construir software eficiente y escalable.">Tenho curiosidade de entender como o software funciona por dentro. Gosto de estudar arquiteturas complexas e aplicar o que aprendo para criar soluções eficientes e que possam crescer.</p>
+        <p data-en="I study Systems Analysis and Development at UNICID and IT at SENAC. I combine back-end and front-end development to solve problems across the whole product." data-es="Estudio Análisis y Desarrollo de Sistemas en UNICID e Informática en SENAC. Combino el desarrollo back-end y front-end para resolver problemas en todo el producto.">Estudo Análise e Desenvolvimento de Sistemas na UNICID e Técnico em Informática no SENAC. Combino back-end e front-end para resolver problemas do início ao fim de um produto.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="section-index">03</span><span data-en="Toolbox" data-es="Herramientas">Ferramentas</span></p>
+        <h2 id="skills-title" data-en="Technologies I use" data-es="Tecnologías que uso">Tecnologias que uso</h2>
+        <p data-en="Languages, frameworks and tools I use in development." data-es="Lenguajes, frameworks y herramientas que uso al desarrollar.">Linguagens, frameworks e ferramentas que uso no desenvolvimento.</p>
+      </div>
+      <div class="skill-grid">
+        <section class="skill-card" aria-labelledby="front-title">
+          <span aria-hidden="true">&lt;/&gt;</span><h3 id="front-title">Front-end</h3>
+          <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>HTML &amp; CSS</li></ul>
+        </section>
+        <section class="skill-card" aria-labelledby="back-title">
+          <span aria-hidden="true">{ }</span><h3 id="back-title">Back-end</h3>
+          <ul class="tags"><li>Python</li><li>C#</li><li>Node.js</li><li>Java</li></ul>
+        </section>
+        <section class="skill-card" aria-labelledby="infra-title">
+          <span aria-hidden="true">&gt;_</span><h3 id="infra-title" data-en="Data &amp; infrastructure" data-es="Datos e infraestructura">Dados e infraestrutura</h3>
+          <ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>Git</li><li>Linux</li></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel" data-reveal>
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-index">04</span><span data-en="Contact" data-es="Contacto">Contato</span></p>
+          <h2 id="contact-title" data-en="Let’s talk." data-es="Hablemos.">Vamos conversar?</h2>
+          <p data-en="I’m open to internships, software architecture projects and full-stack development." data-es="Estoy abierto a prácticas, proyectos de arquitectura de software y desarrollo full-stack.">Estou aberto a propostas de estágio, projetos de arquitetura de software e desenvolvimento full-stack.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:joaovictor.business2005@gmail.com"><span data-en="Send an email" data-es="Enviar correo">Enviar e-mail</span> <span aria-hidden="true">↗</span></a>
+          <span class="email-address">joaovictor.business2005@gmail.com</span>
+          <div><a href="https://www.linkedin.com/in/jo%C3%A3o-victor-68847733b">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/Joaovictoreth1">GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 João Victor <span aria-hidden="true">·</span> <span data-en="All rights reserved." data-es="Todos los derechos reservados.">Todos os direitos reservados.</span></p>
+      <a href="#home"><span data-en="Back to top" data-es="Volver arriba">Voltar ao topo</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
