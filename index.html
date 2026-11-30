@@ -1,1410 +1,222 @@
-
-
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth" data-theme="dark">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    
-    <!-- SEO & Identity -->
-    <title>João Victor Barros | Software Architect & Engineer</title>
-    <meta name="description" content="Portfólio de João Victor Barros das Merces. Engenharia de Software, Arquiteturas Escaláveis, Edge Computing, Python, C# e JavaScript.">
-    <meta name="keywords" content="Software Engineer, Backend, Frontend, Fullstack, Python, C#, JavaScript, React, Node.js, Edge Computing, SQL, MongoDB">
-    <meta name="author" content="João Victor Barros das Merces">
-    <meta name="theme-color" content="#ea580c">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="João Victor Barros | Portfolio Ultimate">
-    <meta property="og:description" content="Engenharia orientada a soluções. Construindo arquiteturas resilientes e interfaces de alta performance.">
-    <meta property="og:url" content="https://joaovictor.dev">
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/205098315?v=4">
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>João Victor Barros das Merces — Desenvolvedor de Software</title>
+  <meta name="description" content="Portfólio de João Victor Barros das Merces. Projetos de desenvolvimento de software com JavaScript, Python e C#.">
+  <meta name="author" content="João Victor Barros das Merces">
+  <link rel="canonical" href="https://joaovictor.dev.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://joaovictor.dev.br/">
+  <meta property="og:title" content="João Victor Barros das Merces — Desenvolvedor de Software">
+  <meta property="og:description" content="Conheça meus projetos de front-end, back-end e infraestrutura.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/205098315?v=4">
+  <meta property="og:image:alt" content="Foto de João Victor Barros das Merces">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+  <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "João Victor Barros das Merces",
-      "jobTitle": "Software Engineer",
-      "url": "https://joaovictor.dev",
+      "jobTitle": "Desenvolvedor de Software",
+      "url": "https://joaovictor.dev.br/",
       "image": "https://avatars.githubusercontent.com/u/205098315?v=4",
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "UNICID" },
-        { "@type": "EducationalOrganization", "name": "SENAC" }
+      "sameAs": [
+        "https://github.com/Joaovictoreth1",
+        "https://www.linkedin.com/in/jo%C3%A3o-victor-68847733b"
       ],
-      "knowsAbout": ["Software Architecture", "Python", "C#", "JavaScript", "React", "Node.js", "SQL", "Edge Computing"]
+      "knowsAbout": ["JavaScript", "Python", "C#", "Linux", "Desenvolvimento Web"]
     }
-    </script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS Engine -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Vendor Libraries -->
-    <!-- GSAP for Advanced Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Three.js for 3D WebGL Rendering -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Tailwind Deep Configuration -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                        brand: ['Syne', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#fff7ed',
-                            100: '#ffedd5',
-                            400: '#fb923c',
-                            500: '#f97316', // Core Orange
-                            600: '#ea580c',
-                            900: '#7c2d12',
-                            accent: '#8b5cf6', // Violet
-                            accentDark: '#5b21b6',
-                            success: '#10b981',
-                            error: '#ef4444',
-                        },
-                        surface: {
-                            DEFAULT: 'rgba(15, 23, 42, 0.6)',
-                            hover: 'rgba(30, 41, 59, 0.8)',
-                            border: 'rgba(255, 255, 255, 0.08)',
-                            light: '#ffffff'
-                        },
-                        base: {
-                            900: '#020617', // Slate 950
-                            950: '#000000',
-                        }
-                    },
-                    animation: {
-                        'blob': 'blob 7s infinite',
-                        'blob-reverse': 'blob-reverse 10s infinite',
-                        'scanline': 'scanline 8s linear infinite',
-                        'glitch': 'glitch 2s linear infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'spin-slow': 'spin 15s linear infinite',
-                    },
-                    keyframes: {
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        },
-                        'blob-reverse': {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(-30px, 50px) scale(1.2)' },
-                            '66%': { transform: 'translate(20px, -20px) scale(0.8)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
-                        },
-                        glitch: {
-                            '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
-                            '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
-                            '62%': { transform: 'translate(0,0) skew(5deg)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* CSS Custom Properties para controle em tempo real via JS */
-        :root {
-            --cursor-x: 50vw;
-            --cursor-y: 50vh;
-            --scroll-y: 0;
-            --glass-bg: rgba(15, 23, 42, 0.4);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glow-color: rgba(249, 115, 22, 0.15);
-        }
-
-        /* Resets e Otimizações de Renderização */
-        * {
-            cursor: none !important; /* Cursor customizado absoluto */
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        @media (max-width: 1024px) {
-            * { cursor: auto !important; }
-        }
-
-        html {
-            scrollbar-width: thin;
-            scrollbar-color: #475569 #020617;
-        }
-
-        body {
-            background-color: #020617;
-            color: #f8fafc;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* Custom Webkit Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #020617; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; border: 2px solid #020617; }
-        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
-
-        /* Preloader System Boot */
-        #preloader {
-            position: fixed; inset: 0; z-index: 999999;
-            background-color: #000; color: #10b981;
-            font-family: 'Fira Code', monospace;
-            display: flex; flex-direction: column; justify-content: flex-end;
-            padding: 2rem; overflow: hidden;
-            transition: opacity 1s ease-in-out;
-        }
-        .boot-line { margin: 2px 0; font-size: 0.9rem; opacity: 0; }
-        .boot-line.visible { opacity: 1; }
-
-        /* Hardware Accelerated Canvas */
-        #webgl-canvas {
-            position: fixed; inset: 0; z-index: -2;
-            pointer-events: none;
-            transform: translateZ(0);
-            will-change: transform;
-        }
-
-        /* Advanced Custom Cursor Physics */
-        .cursor-dot {
-            position: fixed; top: 0; left: 0; width: 6px; height: 6px;
-            background-color: #f97316; border-radius: 50%;
-            pointer-events: none; z-index: 99999;
-            transform: translate3d(calc(var(--cursor-x) - 3px), calc(var(--cursor-y) - 3px), 0);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
-            mix-blend-mode: difference;
-        }
-        .cursor-ring {
-            position: fixed; top: 0; left: 0; width: 40px; height: 40px;
-            border: 1px solid rgba(249, 115, 22, 0.5); border-radius: 50%;
-            pointer-events: none; z-index: 99998;
-            transition: transform 0.15s cubic-bezier(0.165, 0.84, 0.44, 1), width 0.2s, height 0.2s, background-color 0.2s;
-        }
-        .cursor-hover .cursor-ring {
-            width: 80px; height: 80px;
-            background-color: rgba(249, 115, 22, 0.1);
-            border-color: transparent; backdrop-filter: blur(2px);
-        }
-        .cursor-click .cursor-ring {
-            transform: scale(0.8); background-color: rgba(249, 115, 22, 0.3);
-        }
-
-        /* Enterprise Glassmorphism (Bento Box Elements) */
-        .glass-panel {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            position: relative; overflow: hidden;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s, box-shadow 0.4s;
-        }
-        .glass-panel::before {
-            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            opacity: 0.5;
-        }
-        .glass-panel:hover {
-            border-color: rgba(249, 115, 22, 0.4);
-            box-shadow: 0 10px 40px rgba(249, 115, 22, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transform: translateY(-5px);
-            z-index: 10;
-        }
-
-        /* Typography & Gradients */
-        .text-gradient {
-            background: linear-gradient(to right, #f97316, #fb923c, #8b5cf6, #f97316);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-size: 300% auto;
-            animation: textShine 6s linear infinite;
-        }
-        @keyframes textShine { to { background-position: 300% center; } }
-
-        .glitch-text { position: relative; }
-        .glitch-text::before, .glitch-text::after {
-            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: #020617;
-        }
-        .glitch-text::before {
-            left: 2px; text-shadow: -1px 0 #ef4444; clip: rect(24px, 550px, 90px, 0);
-            animation: glitch-anim 3s infinite linear alternate-reverse;
-        }
-        .glitch-text::after {
-            left: -2px; text-shadow: -1px 0 #3b82f6; clip: rect(85px, 550px, 140px, 0);
-            animation: glitch-anim 2.5s infinite linear alternate-reverse;
-        }
-        @keyframes glitch-anim {
-            0% { clip: rect(20px, 9999px, 94px, 0); }
-            20% { clip: rect(62px, 9999px, 12px, 0); }
-            40% { clip: rect(10px, 9999px, 54px, 0); }
-            60% { clip: rect(88px, 9999px, 71px, 0); }
-            80% { clip: rect(41px, 9999px, 33px, 0); }
-            100% { clip: rect(9px, 9999px, 86px, 0); }
-        }
-
-        /* Terminal Window Concept */
-        .terminal-header {
-            background: rgba(0,0,0,0.6); padding: 10px 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            display: flex; gap: 8px; align-items: center;
-        }
-        .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
-        .dot-red { background: #ff5f56; }
-        .dot-yel { background: #ffbd2e; }
-        .dot-grn { background: #27c93f; }
-
-        /* Bento Grid Architecture */
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            grid-auto-rows: minmax(120px, auto);
-            gap: 1.5rem;
-        }
-        .bento-col-4 { grid-column: span 4; }
-        .bento-col-6 { grid-column: span 6; }
-        .bento-col-8 { grid-column: span 8; }
-        .bento-col-12 { grid-column: span 12; }
-        .bento-row-2 { grid-row: span 2; }
-        
-        @media (max-width: 1024px) {
-            .bento-col-4, .bento-col-6, .bento-col-8 { grid-column: span 12; }
-            .bento-row-2 { grid-row: span 1; }
-        }
-
-        /* Timeline Specifics */
-        .timeline-container { position: relative; padding-left: 3rem; }
-        .timeline-container::before {
-            content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px;
-            background: linear-gradient(to bottom, var(--glow-color), #f97316, var(--glow-color));
-        }
-        .timeline-dot {
-            position: absolute; left: -3rem; top: 0.5rem; width: 24px; height: 24px;
-            background: #020617; border: 2px solid #f97316; border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 0 15px rgba(249,115,22,0.5); z-index: 2;
-        }
-        .timeline-dot::after {
-            content: ''; width: 8px; height: 8px; background: #f97316; border-radius: 50%;
-        }
-
-        /* Filter Buttons */
-        .filter-btn {
-            background: transparent; border: 1px solid var(--glass-border);
-            color: #94a3b8; padding: 0.5rem 1.5rem; border-radius: 9999px;
-            font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 500;
-            transition: all 0.3s;
-        }
-        .filter-btn.active, .filter-btn:hover {
-            background: #f97316; color: white; border-color: #f97316;
-            box-shadow: 0 4px 15px rgba(249,115,22,0.3);
-        }
-
-        /* Utils */
-        .magnetic-wrap { display: inline-block; position: relative; }
-        .interactive { cursor: none; }
-        
-        /* Progress Bar */
-        #progress-bar {
-            position: fixed; top: 0; left: 0; height: 3px; background: #f97316;
-            width: 0%; z-index: 1000; transition: width 0.1s ease;
-            box-shadow: 0 0 10px #f97316;
-        }
-    </style>
+  </script>
 </head>
-<body class="antialiased selection:bg-brand-500 selection:text-white relative">
-
-    <div id="preloader">
-        <!-- JS will inject boot lines here -->
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#home"><span aria-hidden="true">JV</span> jv<span class="wordmark-dot">.</span>code</a>
+      <button class="control menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="nav" aria-label="Navegação principal" data-label-en="Main navigation" data-label-es="Navegación principal">
+        <a href="#projects" data-en="Projects" data-es="Proyectos">Projetos</a>
+        <a href="#about" data-en="About" data-es="Sobre mí">Sobre mim</a>
+        <a href="#skills" data-en="Skills" data-es="Tecnologías">Tecnologias</a>
+        <a href="#contact" data-en="Contact" data-es="Contacto">Contato</a>
+      </nav>
+      <div class="controls">
+        <select class="control" id="language" aria-label="Idioma" data-label-en="Language" data-label-es="Idioma" hidden>
+          <option value="pt-BR" lang="pt-BR">PT</option>
+          <option value="en" lang="en">EN</option>
+          <option value="es" lang="es">ES</option>
+        </select>
+        <button class="control theme-toggle" id="theme-toggle" type="button" aria-label="Tema claro" aria-pressed="false" data-label-en="Light theme" data-label-es="Tema claro" hidden>
+          <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2m0-15.6-2 2M6.2 17.8l-2 2"/></svg>
+          <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- ProgressBar -->
-    <div id="progress-bar"></div>
+  <main id="main" tabindex="-1">
+    <section class="hero shell" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span data-en="Open to opportunities" data-es="Abierto a oportunidades">Aberto a oportunidades</span></p>
+        <p class="hero-name">João Victor Barros das Merces</p>
+        <h1 id="hero-title">
+          <span data-en="Pure logic." data-es="Lógica pura.">Lógica pura.</span>
+          <em data-en="Solid architecture." data-es="Arquitectura sólida.">Arquitetura sólida.</em>
+        </h1>
+        <p class="intro" data-en="Junior software engineer. I build back-end systems with Python and C#, and fast interfaces with JavaScript." data-es="Ingeniero de software júnior. Desarrollo sistemas back-end con Python y C# e interfaces rápidas con JavaScript.">Engenheiro de software júnior. Construo sistemas de back-end com Python e C# e interfaces rápidas com JavaScript.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects"><span data-en="Explore projects" data-es="Explorar proyectos">Explorar projetos</span><span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="https://github.com/Joaovictoreth1">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>jvbm_profile.js</span><span>JS</span></div>
+        <pre><code><span class="code-key">const</span> profile = {
+  <span class="code-prop">name</span>: <span class="code-string">"João Victor"</span>,
+  <span class="code-prop">backend</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"C#"</span>],
+  <span class="code-prop">frontend</span>: [<span class="code-string">"JavaScript"</span>, <span class="code-string">"React"</span>],
+  <span class="code-prop">tools</span>: [<span class="code-string">"Linux"</span>, <span class="code-string">"Git"</span>, <span class="code-string">"SQL"</span>]
+};</code></pre>
+        <div class="terminal-footer"><span aria-hidden="true">›</span> <span data-en="Ready for the next challenge" data-es="Listo para el próximo reto">Pronto para o próximo desafio</span><span class="terminal-cursor" aria-hidden="true"></span></div>
+      </div>
+    </section>
 
-    <!-- 3D Environment (ThreeJS Canvas) -->
-    <canvas id="webgl-canvas"></canvas>
-    
-    <!-- Aesthetic Ambient Blurs (CSS Painted) -->
-    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-        <div class="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-brand-600/10 mix-blend-screen filter blur-[120px] animate-blob"></div>
-        <div class="absolute top-[30%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-brand-accent/10 mix-blend-screen filter blur-[120px] animate-blob-reverse"></div>
-        <div class="absolute bottom-[-20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-blue-600/5 mix-blend-screen filter blur-[120px] animate-blob" style="animation-delay: 2s;"></div>
-        <!-- Grid overlay -->
-        <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 50px 50px;"></div>
+    <section class="section shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="section-index">01</span><span data-en="Portfolio" data-es="Portafolio">Portfólio</span></p>
+        <h2 id="projects-title" data-en="Selected projects" data-es="Proyectos seleccionados">Projetos selecionados</h2>
+        <p data-en="From web interfaces to APIs and infrastructure." data-es="De las interfaces web a las API y la infraestructura.">De interfaces web a APIs e infraestrutura.</p>
+      </div>
+      <div class="project-tools" id="project-tools" hidden>
+        <div class="filters" role="group" aria-label="Filtrar projetos" data-label-en="Filter projects" data-label-es="Filtrar proyectos">
+          <button type="button" data-filter="all" aria-pressed="true" data-en="All" data-es="Todos">Todos</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Back-end</button>
+          <button type="button" data-filter="infra" aria-pressed="false" data-en="Infrastructure" data-es="Infraestructura">Infraestrutura</button>
+        </div>
+        <p id="project-count" class="project-count" role="status"></p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card market" data-category="web">
+          <div class="project-visual" aria-hidden="true"><span>01 / WEB</span><strong>BE<span>.</span></strong><span>COMMERCE</span></div>
+          <div class="project-body">
+            <h3>Mercado Bela Esperança</h3>
+            <p data-en="E-commerce platform with a dynamic catalog, focused on loading speed and sales conversion." data-es="Plataforma de comercio electrónico con catálogo dinámico, enfocada en la velocidad de carga y la conversión.">Plataforma de e-commerce com catálogo dinâmico, pensada para carregar rápido e facilitar as compras.</p>
+            <ul class="tags"><li>E-commerce</li><li>Node.js</li><li>SQL</li><li>SEO</li></ul>
+            <div class="project-links"><a href="https://mercadobelaesperanca.shop"><span data-en="Visit Mercado" data-es="Visitar Mercado">Visitar Mercado</span> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project-card cycle" data-category="web">
+          <div class="project-visual" aria-hidden="true"><span>02 / WEB</span><strong>CT<span>.</span></strong><span>CIRCULAR</span></div>
+          <div class="project-body">
+            <h3>CicloTech Online</h3>
+            <p data-en="Web platform for reverse logistics, reconditioning and the responsible disposal of electronic equipment." data-es="Plataforma web para logística inversa, reacondicionamiento y eliminación responsable de equipos electrónicos.">Plataforma web para logística reversa, recondicionamento e descarte responsável de equipamentos eletrônicos.</p>
+            <ul class="tags"><li>Web</li><li>JavaScript</li><li>Python</li><li>UI/UX</li></ul>
+            <div class="project-links">
+              <a href="https://ciclotech.online"><span data-en="Visit CicloTech" data-es="Visitar CicloTech">Visitar CicloTech</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Joaovictoreth1/Ciclotech"><span data-en="CicloTech source" data-es="Código de CicloTech">Código do CicloTech</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card gym" data-category="web">
+          <div class="project-visual" aria-hidden="true"><span>03 / WEB</span><strong>CE<span>.</span></strong><span>OFFLINE FIRST</span></div>
+          <div class="project-body">
+            <h3>CyberEdge Gym Platform</h3>
+            <p data-en="Landing page and dashboard for gyms, with an offline-first approach and Canvas animations." data-es="Página de destino y panel para gimnasios, con enfoque offline-first y animaciones en Canvas.">Landing page e painel para academias, com abordagem offline-first e animações em Canvas.</p>
+            <ul class="tags"><li>Full stack</li><li>Edge Node</li><li>Canvas API</li></ul>
+            <div class="project-links">
+              <a href="https://cyberedgegym.shop"><span data-en="Visit CyberEdge" data-es="Visitar CyberEdge">Visitar CyberEdge</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Joaovictoreth1/Cyberedgegym"><span data-en="CyberEdge source" data-es="Código de CyberEdge">Código do CyberEdge</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card minecraft" data-category="infra">
+          <div class="project-visual" aria-hidden="true"><span>04 / INFRA</span><strong>MC<span>.</span></strong><span>SERVER &amp; PLUGINS</span></div>
+          <div class="project-body">
+            <h3>Minecraft Server &amp; Plugin Architecture</h3>
+            <p data-en="Custom systems and infrastructure automation for Minecraft servers, using Java and management scripts." data-es="Sistemas personalizados y automatización de infraestructura para servidores de Minecraft con Java y scripts de gestión.">Sistemas personalizados e automação de infraestrutura para servidores de Minecraft com Java e scripts de gerenciamento.</p>
+            <ul class="tags"><li>Java</li><li>Networking</li><li>Plugins</li><li>Linux</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/Joaovictoreth1/site-minecraft"><span data-en="Related Minecraft repository" data-es="Repositorio relacionado de Minecraft">Repositório relacionado a Minecraft</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card api" data-category="backend">
+          <div class="project-visual" aria-hidden="true"><span>05 / BACK-END</span><strong>API<span>.</span></strong><span>REST</span></div>
+          <div class="project-body">
+            <h3>Core API Architecture</h3>
+            <p data-en="Back-end business logic in C# and Python, focused on REST APIs, authentication, data processing and web scraping." data-es="Lógica de negocio en back-end con C# y Python, centrada en API REST, autenticación, procesamiento de datos y web scraping.">Lógica de negócio em back-end com C# e Python, com foco em APIs REST, autenticação, processamento de dados e web scraping.</p>
+            <ul class="tags"><li>Python</li><li>C#</li><li>Back-end</li><li>Data Extraction</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/Joaovictoreth1/PYTHON-BACKEND"><span data-en="Related Python API" data-es="API relacionada en Python">API relacionada em Python</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell about" id="about" aria-labelledby="about-title">
+      <div class="portrait" data-reveal>
+        <img src="./assets/joao-victor.webp" width="460" height="460" loading="lazy" decoding="async" alt="Foto de João Victor Barros das Merces" data-alt-en="Portrait of João Victor Barros das Merces" data-alt-es="Foto de João Victor Barros das Merces">
+        <div><strong>João Victor</strong><span data-en="Software development" data-es="Desarrollo de software">Desenvolvimento de software</span></div>
+      </div>
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="section-index">02</span><span data-en="Profile" data-es="Perfil">Perfil</span></p>
+        <h2 id="about-title" data-en="About me" data-es="Sobre mí">Sobre mim</h2>
+        <p data-en="I’m curious about how software works under the hood. I like studying complex architectures and applying what I learn to build software that is efficient and can grow." data-es="Me interesa entender cómo funciona el software por dentro. Me gusta estudiar arquitecturas complejas y aplicar lo aprendido para construir software eficiente y escalable.">Tenho curiosidade de entender como o software funciona por dentro. Gosto de estudar arquiteturas complexas e aplicar o que aprendo para criar soluções eficientes e que possam crescer.</p>
+        <p data-en="I study Systems Analysis and Development at UNICID and IT at SENAC. I combine back-end and front-end development to solve problems across the whole product." data-es="Estudio Análisis y Desarrollo de Sistemas en UNICID e Informática en SENAC. Combino el desarrollo back-end y front-end para resolver problemas en todo el producto.">Estudo Análise e Desenvolvimento de Sistemas na UNICID e Técnico em Informática no SENAC. Combino back-end e front-end para resolver problemas do início ao fim de um produto.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="section-index">03</span><span data-en="Toolbox" data-es="Herramientas">Ferramentas</span></p>
+        <h2 id="skills-title" data-en="Technologies I use" data-es="Tecnologías que uso">Tecnologias que uso</h2>
+        <p data-en="Languages, frameworks and tools I use in development." data-es="Lenguajes, frameworks y herramientas que uso al desarrollar.">Linguagens, frameworks e ferramentas que uso no desenvolvimento.</p>
+      </div>
+      <div class="skill-grid">
+        <section class="skill-card" aria-labelledby="front-title">
+          <span aria-hidden="true">&lt;/&gt;</span><h3 id="front-title">Front-end</h3>
+          <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>HTML &amp; CSS</li></ul>
+        </section>
+        <section class="skill-card" aria-labelledby="back-title">
+          <span aria-hidden="true">{ }</span><h3 id="back-title">Back-end</h3>
+          <ul class="tags"><li>Python</li><li>C#</li><li>Node.js</li><li>Java</li></ul>
+        </section>
+        <section class="skill-card" aria-labelledby="infra-title">
+          <span aria-hidden="true">&gt;_</span><h3 id="infra-title" data-en="Data &amp; infrastructure" data-es="Datos e infraestructura">Dados e infraestrutura</h3>
+          <ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>Git</li><li>Linux</li></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel" data-reveal>
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-index">04</span><span data-en="Contact" data-es="Contacto">Contato</span></p>
+          <h2 id="contact-title" data-en="Let’s talk." data-es="Hablemos.">Vamos conversar?</h2>
+          <p data-en="I’m open to internships, software architecture projects and full-stack development." data-es="Estoy abierto a prácticas, proyectos de arquitectura de software y desarrollo full-stack.">Estou aberto a propostas de estágio, projetos de arquitetura de software e desenvolvimento full-stack.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:joaovictor.business2005@gmail.com"><span data-en="Send an email" data-es="Enviar correo">Enviar e-mail</span> <span aria-hidden="true">↗</span></a>
+          <span class="email-address">joaovictor.business2005@gmail.com</span>
+          <div><a href="https://www.linkedin.com/in/jo%C3%A3o-victor-68847733b">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/Joaovictoreth1">GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 João Victor <span aria-hidden="true">·</span> <span data-en="All rights reserved." data-es="Todos los derechos reservados.">Todos os direitos reservados.</span></p>
+      <a href="#home"><span data-en="Back to top" data-es="Volver arriba">Voltar ao topo</span> <span aria-hidden="true">↑</span></a>
     </div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden lg:block" id="cursor-dot"></div>
-    <div class="cursor-ring hidden lg:block" id="cursor-ring"></div>
-
-    <header class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-transparent" id="navbar">
-        <div class="max-w-screen-2xl mx-auto px-6 py-4 flex justify-between items-center">
-            
-            <!-- Logo -->
-            <a href="#" class="font-brand font-extrabold text-2xl tracking-tighter interactive magnetic-wrap group" data-lang="logo">
-                <div class="transition-transform group-hover:scale-110">
-                    JV<span class="text-brand-500 drop-shadow-[0_0_10px_rgba(249,115,22,0.8)]">.</span>Arch
-                </div>
-            </a>
-            
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex gap-8 items-center bg-surface border border-surface-border px-8 py-3 rounded-full backdrop-blur-md shadow-lg">
-                <a href="#about" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors interactive nav-link relative" data-lang="navAbout">
-                    <span>Sobre</span>
-                </a>
-                <a href="#experience" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors interactive nav-link relative" data-lang="navExp">
-                    <span>Jornada</span>
-                </a>
-                <a href="#skills" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors interactive nav-link relative" data-lang="navSkills">
-                    <span>Skills</span>
-                </a>
-                <a href="#projects" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors interactive nav-link relative" data-lang="navProjects">
-                    <span>Projetos</span>
-                </a>
-            </nav>
-
-            <!-- Controls -->
-            <div class="flex items-center gap-4">
-                <a href="#contact" class="hidden lg:flex interactive bg-brand-600 hover:bg-brand-500 text-white px-5 py-2.5 rounded-full font-medium transition-colors items-center gap-2 text-sm shadow-[0_0_15px_rgba(249,115,22,0.3)] magnetic-wrap">
-                    <span data-lang="navContact">Deploy Contact</span>
-                    <i data-lucide="terminal" class="w-4 h-4"></i>
-                </a>
-
-                <!-- Language Selector -->
-                <div class="relative group interactive">
-                    <select id="lang-selector" class="bg-surface border border-surface-border text-xs font-mono font-bold text-slate-300 hover:text-white rounded-lg px-3 py-2 cursor-none outline-none appearance-none transition-colors">
-                        <option value="pt" class="bg-slate-900">PT-BR</option>
-                        <option value="en" class="bg-slate-900">EN-US</option>
-                    </select>
-                    <i data-lucide="globe" class="w-3 h-3 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400"></i>
-                </div>
-
-                <!-- Mobile Menu Btn -->
-                <button class="md:hidden interactive text-slate-300 bg-surface p-2 rounded-lg border border-surface-border" id="mobile-menu-btn">
-                    <i data-lucide="menu"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main id="main-content">
-        <section class="min-h-screen flex items-center relative pt-20 px-6 overflow-hidden">
-            <div class="max-w-screen-2xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left: Typography & CTA (Spans 7 cols) -->
-                <div class="lg:col-span-7 z-10 gs-reveal mt-10 lg:mt-0">
-                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-brand-500/30 bg-brand-500/10 text-xs font-mono text-brand-400 mb-8 backdrop-blur-sm">
-                        <span class="relative flex h-3 w-3">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-500"></span>
-                        </span>
-                        <span data-lang="heroBadge">System Status: Online | Available for Work</span>
-                    </div>
-                    
-                    <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold leading-[1.1] mb-6 tracking-tighter">
-                        <span class="block text-slate-100" data-lang="heroTitle1">Engenharia</span>
-                        <span class="block text-slate-300" data-lang="heroTitle2">Orientada a</span>
-                        <span class="text-gradient block glitch-text" data-text="Soluções." data-lang="heroTitle3">Soluções.</span>
-                    </h1>
-                    
-                    <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mb-10 font-light leading-relaxed" data-lang="heroDesc">
-                        Desenvolvedor de Software Especialista. Construindo arquiteturas resilientes e complexas no <strong class="text-slate-200 font-medium">Back-end</strong> (Python/C#) e interfaces dinâmicas de alta performance no <strong class="text-slate-200 font-medium">Front-end</strong> (JavaScript).
-                    </p>
-                    
-                    <div class="flex flex-wrap gap-5">
-                        <div class="magnetic-wrap">
-                            <a href="#projects" class="interactive bg-white hover:bg-slate-200 text-slate-950 px-8 py-4 rounded-xl font-bold transition-colors flex items-center gap-2">
-                                <span data-lang="heroBtn">Analisar Projetos</span>
-                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                            </a>
-                        </div>
-                        <div class="magnetic-wrap">
-                            <a href="https://github.com/Joaovictoreth1" target="_blank" class="interactive bg-surface border border-surface-border hover:border-brand-500 text-slate-200 px-8 py-4 rounded-xl font-medium transition-all flex items-center gap-3 group">
-                                <i data-lucide="github" class="w-5 h-5 group-hover:text-brand-500 transition-colors"></i>
-                                <span>GitHub Repos</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Advanced Terminal Emulator (Spans 5 cols) -->
-                <div class="lg:col-span-5 z-10 w-full mx-auto gs-reveal-right hidden md:block">
-                    <div class="glass-panel rounded-2xl border-t border-t-slate-500/30 shadow-2xl shadow-brand-500/10 transform perspective-1000 rotate-y-[-10deg] rotate-x-[5deg] transition-transform duration-700 hover:rotate-0">
-                        <div class="terminal-header">
-                            <div class="terminal-dot dot-red"></div>
-                            <div class="terminal-dot dot-yel"></div>
-                            <div class="terminal-dot dot-grn"></div>
-                            <div class="ml-4 font-mono text-xs text-slate-400 flex-1 text-center pr-12">~/workspace/jvbm_core.js</div>
-                        </div>
-                        <div class="p-6 font-mono text-sm leading-relaxed text-slate-300 h-[400px] overflow-hidden bg-[#0d1117]" id="terminal-container">
-                            <!-- JS Inject -->
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            
-            <!-- Scroll Indicator -->
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-float pointer-events-none">
-                <span class="text-xs font-mono text-slate-400 tracking-widest uppercase" data-lang="scrollDown">Scroll</span>
-                <div class="w-[1px] h-12 bg-gradient-to-b from-brand-500 to-transparent"></div>
-            </div>
-        </section>
-
-        <section id="about" class="py-32 px-6 relative z-10">
-            <div class="max-w-screen-2xl mx-auto">
-                <div class="mb-20 gs-reveal text-center md:text-left">
-                    <div class="text-brand-500 font-mono text-sm mb-3 tracking-widest uppercase">System.Identity()</div>
-                    <h2 class="font-display text-4xl md:text-6xl font-extrabold" data-lang="aboutTitle">Mente Analítica.</h2>
-                </div>
-
-                <div class="bento-grid">
-                    
-                    <!-- Main Bio (Col 8, Row 2) -->
-                    <div class="glass-panel rounded-[2rem] p-10 bento-col-8 bento-row-2 gs-reveal flex flex-col justify-center relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-brand-500/20 transition-colors duration-700"></div>
-                        <i data-lucide="cpu" class="w-12 h-12 text-brand-500 mb-8"></i>
-                        <h3 class="font-display text-3xl md:text-4xl font-bold mb-6 text-white" data-lang="aboutHeadline">A lógica por trás do código.</h3>
-                        <p class="text-slate-300 text-lg leading-relaxed mb-6 font-light" data-lang="aboutP1">
-                            Com 20 anos, minha jornada na programação não é apenas sobre escrever sintaxe, mas sobre <strong>resolver problemas arquiteturais complexos</strong>. Sou fascinado por entender a engrenagem profunda dos sistemas, otimizando bancos de dados e criando APIs resilientes.
-                        </p>
-                        <p class="text-slate-400 text-base leading-relaxed font-light" data-lang="aboutP2">
-                            Estudante de Análise e Desenvolvimento de Sistemas (UNICID) e Técnico em Informática (SENAC). Minha assinatura é combinar o rigor e a segurança do Back-end (C#/Python) com a fluidez do Front-end moderno (JS/React).
-                        </p>
-                    </div>
-
-                    <!-- Profile Avatar (Col 4, Row 1) -->
-                    <div class="glass-panel rounded-[2rem] p-2 bento-col-4 gs-reveal flex items-center justify-center overflow-hidden group relative">
-                        <div class="absolute inset-0 bg-gradient-to-br from-brand-500/30 to-brand-accent/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
-                        <img src="https://avatars.githubusercontent.com/u/205098315?v=4" alt="João Victor" class="w-full h-full object-cover rounded-[1.5rem] filter grayscale-[50%] contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
-                    </div>
-
-                    <!-- Clean Code Stat (Col 4, Row 1) -->
-                    <div class="glass-panel rounded-[2rem] p-8 bento-col-4 gs-reveal flex flex-col justify-between items-center text-center group">
-                        <div class="w-full flex justify-between items-start text-slate-500 group-hover:text-brand-500 transition-colors">
-                            <i data-lucide="code-2"></i>
-                            <i data-lucide="shield-check"></i>
-                        </div>
-                        <div class="my-4">
-                            <div class="font-display text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-500 tracking-tighter">100<span class="text-3xl text-brand-500">%</span></div>
-                        </div>
-                        <div class="text-sm font-mono text-slate-400 uppercase tracking-widest" data-lang="statClean">Foco em Clean Code</div>
-                    </div>
-
-                    <!-- Location & Availability (Col 6, Row 1) -->
-                    <div class="glass-panel rounded-[2rem] p-8 bento-col-6 gs-reveal flex gap-6 items-center bg-gradient-to-r from-surface to-slate-900/50">
-                        <div class="w-16 h-16 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center flex-shrink-0">
-                            <i data-lucide="map-pin" class="text-brand-500"></i>
-                        </div>
-                        <div>
-                            <div class="font-bold text-xl text-white mb-1" data-lang="locTitle">São Paulo, Brasil</div>
-                            <div class="flex items-center gap-2 text-sm text-green-400 font-mono">
-                                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                                <span data-lang="locStatus">Remote / Híbrido Available</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Age & Logic (Col 6, Row 1) -->
-                    <div class="glass-panel rounded-[2rem] p-8 bento-col-6 gs-reveal flex flex-col justify-center">
-                        <div class="flex justify-between items-end">
-                            <div>
-                                <div class="text-5xl font-display font-bold text-white mb-2">20 <span class="text-2xl text-slate-500 font-normal" data-lang="years">anos</span></div>
-                                <div class="text-sm text-slate-400 font-mono" data-lang="logicTxt">Algoritmos & Lógica Pura</div>
-                            </div>
-                            <i data-lucide="brain-circuit" class="w-12 h-12 text-slate-700"></i>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="py-32 px-6 relative z-10 bg-black/20 backdrop-blur-sm border-y border-surface-border">
-            <div class="max-w-screen-xl mx-auto">
-                <div class="mb-20 gs-reveal text-center">
-                    <div class="text-brand-500 font-mono text-sm mb-3 tracking-widest uppercase">Career.History</div>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold" data-lang="expTitle">Jornada Profissional</h2>
-                </div>
-
-                <div class="timeline-container ml-4 md:ml-12" id="timeline-wrapper">
-                    <!-- Injected via JS based on MOCK_DB -->
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="py-32 px-6 relative z-10 overflow-hidden">
-            <div class="max-w-screen-2xl mx-auto">
-                <div class="mb-16 gs-reveal flex flex-col md:flex-row justify-between items-end gap-6">
-                    <div>
-                        <div class="text-brand-500 font-mono text-sm mb-3 tracking-widest uppercase">Tech_Stack.json</div>
-                        <h2 class="font-display text-4xl md:text-5xl font-bold" data-lang="skillsTitle">Arsenal Tecnológico</h2>
-                    </div>
-                    <p class="text-slate-400 max-w-md text-right hidden md:block" data-lang="skillsSub">Linguagens e infraestrutura utilizadas para construir sistemas robustos e escaláveis.</p>
-                </div>
-
-                <!-- Categorized Skills via CSS Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 gs-reveal" id="tech-grid">
-                    <!-- Injected via JS -->
-                </div>
-                
-                <!-- Continuous Marquee for smaller tools -->
-                <div class="mt-16 overflow-hidden relative border-y border-surface-border py-6 bg-surface/30">
-                    <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#020617] to-transparent z-10"></div>
-                    <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#020617] to-transparent z-10"></div>
-                    <div class="flex whitespace-nowrap animate-[scroll_30s_linear_infinite] gap-12 items-center opacity-50 hover:opacity-100 transition-opacity">
-                        <!-- Cloned content for smooth loop -->
-                        <div class="flex gap-12 font-mono text-xl font-bold text-slate-300">
-                            <span>DOCKER</span> <span>*</span> <span>AWS</span> <span>*</span> <span>LINUX</span> <span>*</span> <span>GIT</span> <span>*</span> <span>RESTful APIs</span> <span>*</span> <span>WEB SCRAPING</span> <span>*</span> <span>SOLID</span> <span>*</span> <span>CLEAN ARCHITECTURE</span> <span>*</span>
-                            <span>DOCKER</span> <span>*</span> <span>AWS</span> <span>*</span> <span>LINUX</span> <span>*</span> <span>GIT</span> <span>*</span> <span>RESTful APIs</span> <span>*</span> <span>WEB SCRAPING</span> <span>*</span> <span>SOLID</span> <span>*</span> <span>CLEAN ARCHITECTURE</span> <span>*</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <style>
-                @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-            </style>
-        </section>
-
-        <section id="projects" class="py-32 px-6 relative z-10">
-            <div class="max-w-screen-2xl mx-auto">
-                <div class="mb-16 gs-reveal text-center">
-                    <div class="text-brand-500 font-mono text-sm mb-3 tracking-widest uppercase">System.Outputs</div>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-8" data-lang="projectsTitle">Projetos em Destaque</h2>
-                    
-                    <!-- Filters -->
-                    <div class="flex flex-wrap justify-center gap-4" id="project-filters">
-                        <button class="filter-btn interactive active" data-filter="all">All Systems</button>
-                        <button class="filter-btn interactive" data-filter="backend">Back-end</button>
-                        <button class="filter-btn interactive" data-filter="fullstack">Full-Stack</button>
-                        <button class="filter-btn interactive" data-filter="edge">Edge Computing</button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-                    <!-- Injected via JS -->
-                </div>
-                
-                <div class="mt-16 text-center gs-reveal">
-                    <a href="https://github.com/Joaovictoreth1" target="_blank" class="interactive inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 transition-colors font-mono text-sm border-b border-brand-500/50 pb-1">
-                        <span data-lang="viewGithub">Explorar todos os repositórios no GitHub</span> <i data-lucide="external-link" class="w-4 h-4"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="py-32 px-6 relative z-10">
-            <div class="max-w-screen-xl mx-auto">
-                <div class="glass-panel rounded-[3rem] p-8 md:p-16 border border-brand-500/20 shadow-[0_0_80px_rgba(249,115,22,0.05)] gs-reveal">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        
-                        <!-- Contact Info -->
-                        <div>
-                            <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 text-white" data-lang="contactTitle">Vamos construir algo <span class="text-brand-500">épico.</span></h2>
-                            <p class="text-slate-400 text-lg mb-12 font-light leading-relaxed" data-lang="contactSub">
-                                Pronto para novos desafios de engenharia. Aberto a propostas para Full-Stack, desenvolvimento Backend e arquitetura de sistemas.
-                            </p>
-                            
-                            <div class="space-y-6">
-                                <a href="mailto:joaovictor.business2005@gmail.com" class="interactive flex items-center gap-6 group p-4 rounded-2xl hover:bg-surface border border-transparent hover:border-surface-border transition-all">
-                                    <div class="w-14 h-14 rounded-full bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition-all shadow-[0_0_15px_rgba(249,115,22,0.2)]">
-                                        <i data-lucide="mail"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-xs text-slate-500 font-mono mb-1 uppercase tracking-wider">Email Direct</div>
-                                        <div class="text-slate-200 group-hover:text-brand-400 transition-colors font-medium break-all text-lg">joaovictor.business2005@gmail.com</div>
-                                    </div>
-                                </a>
-                                <a href="https://www.linkedin.com/in/joão-victor-68847733b" target="_blank" class="interactive flex items-center gap-6 group p-4 rounded-2xl hover:bg-surface border border-transparent hover:border-surface-border transition-all">
-                                    <div class="w-14 h-14 rounded-full bg-[#0a66c2]/10 border border-[#0a66c2]/30 flex items-center justify-center text-[#0a66c2] group-hover:bg-[#0a66c2] group-hover:text-white transition-all shadow-[0_0_15px_rgba(10,102,194,0.2)]">
-                                        <!-- Replaced Lucide icon with image -->
-                                        <img src="watermarked_img_18003946814113796823.jpg" alt="LinkedIn Logo" class="w-10 h-10 object-cover rounded-full mix-blend-screen group-hover:brightness-0 group-hover:invert transition-all">
-                                    </div>
-                                    <div>
-                                        <div class="text-xs text-slate-500 font-mono mb-1 uppercase tracking-wider">Network</div>
-                                        <div class="text-slate-200 group-hover:text-[#0a66c2] transition-colors font-medium text-lg">João Victor Barros</div>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- RESTful Styled Form UI -->
-                        <div class="bg-[#050914] rounded-3xl p-8 md:p-10 border border-surface-border relative overflow-hidden group shadow-2xl shadow-black">
-                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-500 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
-                            
-                            <div class="flex items-center justify-between mb-8 pb-4 border-b border-surface-border/50">
-                                <div class="flex items-center gap-3 font-mono text-sm text-slate-400">
-                                    <span class="text-green-400 font-bold bg-green-400/10 px-2 py-0.5 rounded">POST</span> 
-                                    <span>/api/v1/contact</span>
-                                </div>
-                                <div class="flex gap-1.5">
-                                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
-                                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
-                                </div>
-                            </div>
-                            
-                            <form id="contactForm" class="space-y-6">
-                                <div class="space-y-2">
-                                    <label class="text-xs font-mono text-slate-500">payload.name</label>
-                                    <input type="text" id="frmName" required placeholder="String" class="interactive w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 font-sans text-base focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-slate-600">
-                                </div>
-                                <div class="space-y-2">
-                                    <label class="text-xs font-mono text-slate-500">payload.email</label>
-                                    <input type="email" id="frmEmail" required placeholder="String (Format: Email)" class="interactive w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 font-sans text-base focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-slate-600">
-                                </div>
-                                <div class="space-y-2">
-                                    <label class="text-xs font-mono text-slate-500">payload.message</label>
-                                    <textarea required id="frmMsg" rows="4" placeholder="String (Max: 1000 chars)" class="interactive w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 font-sans text-base focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-slate-600 resize-none"></textarea>
-                                </div>
-                                <button type="submit" class="interactive magnetic-wrap w-full mt-4">
-                                    <div class="w-full bg-white hover:bg-slate-200 text-slate-950 font-bold py-4 rounded-xl transition-colors flex items-center justify-center gap-2 group">
-                                        <span id="btn-text">await sendRequest()</span>
-                                        <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 transition-transform" id="btn-icon"></i>
-                                    </div>
-                                </button>
-                                <!-- Form Feedback Terminal -->
-                                <div id="form-feedback" class="h-0 overflow-hidden opacity-0 transition-all duration-300 rounded-xl bg-[#0d1117] border border-green-500/30 p-0 font-mono text-xs">
-                                    <div class="p-3 text-green-400">
-                                        > <span class="text-slate-400">Status 200 OK</span><br>
-                                        > <span id="feedback-msg">Response: Mensagem recebida. Retornarei em breve.</span>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="border-t border-surface-border py-12 px-6 relative z-10 bg-[#020617]">
-        <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex flex-col items-center md:items-start">
-                <div class="font-brand font-bold text-2xl tracking-tighter text-white">JV<span class="text-brand-500">.</span>Arch</div>
-                <div class="text-sm font-mono text-slate-500 mt-2">© 2026 João Victor Barros.</div>
-            </div>
-            
-            <div class="flex gap-4">
-                <a href="#about" class="text-slate-400 hover:text-brand-500 text-sm transition-colors interactive">Sobre</a>
-                <a href="#projects" class="text-slate-400 hover:text-brand-500 text-sm transition-colors interactive">Projetos</a>
-                <a href="#contact" class="text-slate-400 hover:text-brand-500 text-sm transition-colors interactive">Contato</a>
-            </div>
-
-            <div class="flex items-center gap-2 text-xs font-mono text-green-400 bg-green-400/10 px-3 py-1.5 rounded-full border border-green-400/20">
-                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> 
-                <span data-lang="footerStatus">All Systems Operational</span>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        /**
-         * @fileoverview Enterprise Portfolio Core Engine
-         * @author João Victor Barros
-         * @description Modular, object-oriented JavaScript driving the portfolio. Includes custom WebGL, GSAP integrations, and state management.
-         */
-
-        // ==========================================
-        // 1. DATA LAYER (MOCK DATABASE & I18N)
-        // ==========================================
-        const DB = {
-            experience: [
-                {
-                    period: { pt: "Mar 2026 - Set 2026", en: "Mar 2026 - Sep 2026" },
-                    role: { pt: "Fullstack Developer", en: "Fullstack Developer" },
-                    company: "Revisa Pass",
-                    desc: { 
-                        pt: "Construção de plataforma educacional. Frontend em React.js + Tailwind, Backend em Laravel/SQL e integração nativa com API de pagamentos ASAAS.",
-                        en: "Built an educational platform. Frontend in React.js + Tailwind, Backend in Laravel/SQL and native integration with ASAAS payment API."
-                    },
-                    tech: ["React.js", "Laravel", "SQL", "Tailwind", "APIs"]
-                },
-                {
-                    period: { pt: "Jun 2024 - Nov 2025", en: "Jun 2024 - Nov 2025" },
-                    role: { pt: "Game & Web Developer", en: "Game & Web Developer" },
-                    company: "S2 DominozDuels",
-                    desc: { 
-                        pt: "Desenvolvimento de engine de jogos online (Dominó multiplayer em tempo real, Paciência, Campo Minado) com integrações financeiras.",
-                        en: "Development of online game engine (Real-time multiplayer Dominoes, Solitaire, Minesweeper) with financial integrations."
-                    },
-                    tech: ["JavaScript", "PHP", "WebSockets", "SQL", "HTML/CSS"]
-                },
-                {
-                    period: { pt: "Out 2024 - Fev 2025", en: "Oct 2024 - Feb 2025" },
-                    role: { pt: "Node.js Developer", en: "Node.js Developer" },
-                    company: "B7 Desenvolvimento",
-                    desc: { 
-                        pt: "Desenvolvimento de APIs robustas em Node.js integradas com MongoDB, além de arquitetura Frontend utilizando React.js e gestão de Device Farm.",
-                        en: "Development of robust Node.js APIs integrated with MongoDB, plus Frontend architecture using React.js and Device Farm management."
-                    },
-                    tech: ["Node.js", "MongoDB", "React.js", "Appium"]
-                },
-                {
-                    period: { pt: "Jan 2024 - Jul 2024", en: "Jan 2024 - Jul 2024" },
-                    role: { pt: "Mobile Developer", en: "Mobile Developer" },
-                    company: "Captador",
-                    desc: { 
-                        pt: "Engenharia de aplicativo (Dart/Flutter) focado em chat de atendimento corporativo integrado ao WhatsApp Business e gateways de pagamento.",
-                        en: "App engineering (Dart/Flutter) focused on corporate customer service chat integrated with WhatsApp Business and payment gateways."
-                    },
-                    tech: ["Flutter", "Dart", "WhatsApp API"]
-                }
-            ],
-            tech: [
-                { cat: "Back-end", items: [
-                    { name: "Python", icon: "python-original.svg" },
-                    { name: "C#", icon: "csharp-original.svg" },
-                    { name: "Node.js", icon: "nodejs-original.svg" },
-                    { name: "PHP", icon: "php-original.svg" }
-                ]},
-                { cat: "Front-end", items: [
-                    { name: "JavaScript", icon: "javascript-original.svg" },
-                    { name: "TypeScript", icon: "typescript-original.svg" },
-                    { name: "React", icon: "react-original.svg" },
-                    { name: "HTML/CSS", icon: "html5-original.svg" }
-                ]},
-                { cat: "Database", items: [
-                    { name: "SQL Server", icon: "microsoftsqlserver-original.svg" },
-                    { name: "PostgreSQL", icon: "postgresql-original.svg" },
-                    { name: "MongoDB", icon: "mongodb-original.svg" },
-                    { name: "MySQL", icon: "mysql-original.svg" }
-                ]},
-                { cat: "DevOps & Tools", items: [
-                    { name: "Git", icon: "git-original.svg" },
-                    { name: "Linux", icon: "linux-original.svg" },
-                    { name: "Docker", icon: "docker-original.svg" },
-                    { name: "Flutter", icon: "flutter-original.svg" }
-                ]}
-            ],
-            projects: [
-                {
-                    title: { pt: "Mercado Bela Esperança", en: "Bela Esperança Market" },
-                    category: "fullstack",
-                    desc: { 
-                        pt: "Plataforma E-commerce Enterprise. Arquitetura para alto tráfego, banco otimizado e frontend de alta conversão.",
-                        en: "Enterprise E-commerce Platform. High-traffic architecture, optimized database and high-conversion frontend." 
-                    },
-                    tags: ["Node.js", "React", "SQL", "Payment API"],
-                    url: "https://mercadobelaesperanca.shop",
-                    icon: "shopping-cart"
-                },
-                {
-                    title: { pt: "CyberEdge Gym", en: "CyberEdge Gym" },
-                    category: "edge",
-                    desc: { 
-                        pt: "Dashboard para academias com Edge Computing. Offline-first, sync background e gráficos de alta performance via Canvas.",
-                        en: "Gym dashboard with Edge Computing. Offline-first, background sync and high-performance Canvas charts." 
-                    },
-                    tags: ["Edge Node", "JS", "PWA"],
-                    url: "https://cyberedgegym.shop",
-                    icon: "activity"
-                },
-                {
-                    title: { pt: "Core API Architecture", en: "Core API Architecture" },
-                    category: "backend",
-                    desc: { 
-                        pt: "Conjunto de APIs RESTful escaláveis em C# e Python. Foco em microsserviços, web scraping seguro e autenticação JWT.",
-                        en: "Set of scalable RESTful APIs in C# and Python. Focus on microservices, secure web scraping and JWT auth." 
-                    },
-                    tags: ["C#", ".NET", "Python", "Security"],
-                    url: "https://github.com/Joaovictoreth1",
-                    icon: "server-cog"
-                },
-                {
-                    title: { pt: "DominozDuels Engine", en: "DominozDuels Engine" },
-                    category: "fullstack",
-                    desc: { 
-                        pt: "Motor de jogos de tabuleiro em tempo real via WebSockets. Sincronização de estado complexa e latência ultrabaixa.",
-                        en: "Real-time board game engine via WebSockets. Complex state synchronization and ultra-low latency." 
-                    },
-                    tags: ["WebSockets", "JS", "PHP", "Game Engine"],
-                    url: "https://dominozduels.com",
-                    icon: "gamepad-2"
-                }
-            ]
-        };
-
-        const I18N = {
-            pt: {
-                logo: "JV<span class='text-brand-500 drop-shadow-[0_0_10px_rgba(249,115,22,0.8)]'>.</span>Arch",
-                navAbout: "<span>Sobre</span>", navExp: "<span>Jornada</span>", navSkills: "<span>Skills</span>", navProjects: "<span>Projetos</span>", navContact: "Deploy Contact",
-                heroBadge: "System Status: Online | Disponível para Projetos",
-                heroTitle1: "Engenharia", heroTitle2: "Orientada a", heroTitle3: "Soluções.",
-                heroDesc: "Desenvolvedor de Software Especialista. Construindo arquiteturas resilientes e complexas no <strong class='text-slate-200 font-medium'>Back-end</strong> (Python/C#) e interfaces dinâmicas de alta performance no <strong class='text-slate-200 font-medium'>Front-end</strong> (JavaScript).",
-                heroBtn: "Analisar Projetos", scrollDown: "Explorar",
-                aboutTitle: "Mente Analítica.",
-                aboutHeadline: "A lógica por trás do código.",
-                aboutP1: "Com 20 anos, minha jornada na programação não é apenas sobre escrever sintaxe, mas sobre <strong>resolver problemas arquiteturais complexos</strong>. Sou fascinado por entender a engrenagem profunda dos sistemas, otimizando bancos de dados e criando APIs resilientes.",
-                aboutP2: "Estudante de Análise e Desenvolvimento de Sistemas (UNICID) e Técnico em Informática (SENAC). Minha assinatura é combinar o rigor e a segurança do Back-end (C#/Python) com a fluidez do Front-end moderno (JS/React).",
-                statClean: "Foco em Clean Code", locTitle: "São Paulo, Brasil", locStatus: "Remoto / Híbrido Disponível", years: "anos", logicTxt: "Algoritmos & Lógica Pura",
-                expTitle: "Jornada Profissional",
-                skillsTitle: "Arsenal Tecnológico", skillsSub: "Linguagens e infraestrutura utilizadas para construir sistemas robustos e escaláveis.",
-                projectsTitle: "Projetos em Destaque", viewGithub: "Explorar todos os repositórios no GitHub",
-                contactTitle: "Vamos construir algo <span class='text-brand-500'>épico.</span>",
-                contactSub: "Pronto para novos desafios de engenharia. Aberto a propostas para Full-Stack, desenvolvimento Backend e arquitetura de sistemas.",
-                footerStatus: "All Systems Operational"
-            },
-            en: {
-                logo: "JV<span class='text-brand-500 drop-shadow-[0_0_10px_rgba(249,115,22,0.8)]'>.</span>Arch",
-                navAbout: "<span>About</span>", navExp: "<span>Journey</span>", navSkills: "<span>Stack</span>", navProjects: "<span>Work</span>", navContact: "Deploy Contact",
-                heroBadge: "System Status: Online | Open to Work",
-                heroTitle1: "Solutions", heroTitle2: "Oriented", heroTitle3: "Engineering.",
-                heroDesc: "Expert Software Developer. Building resilient and complex architectures on the <strong class='text-slate-200 font-medium'>Back-end</strong> (Python/C#) and high-performance dynamic interfaces on the <strong class='text-slate-200 font-medium'>Front-end</strong> (JavaScript).",
-                heroBtn: "Analyze Projects", scrollDown: "Scroll",
-                aboutTitle: "Analytical Mind.",
-                aboutHeadline: "The logic behind the code.",
-                aboutP1: "At 20, my programming journey isn't just about writing syntax, but about <strong>solving complex architectural problems</strong>. I am fascinated by understanding the deep gears of systems, optimizing databases, and creating resilient APIs.",
-                aboutP2: "Systems Analysis and Development student (UNICID) and IT Technician (SENAC). My signature is combining the rigor and security of the Back-end (C#/Python) with the fluidity of modern Front-end (JS/React).",
-                statClean: "Clean Code Focus", locTitle: "São Paulo, Brazil", locStatus: "Remote / Hybrid Available", years: "years old", logicTxt: "Algorithms & Pure Logic",
-                expTitle: "Professional Journey",
-                skillsTitle: "Technological Arsenal", skillsSub: "Languages and infrastructure used to build robust and scalable systems.",
-                projectsTitle: "Featured Deployments", viewGithub: "Explore all repositories on GitHub",
-                contactTitle: "Let's build something <span class='text-brand-500'>epic.</span>",
-                contactSub: "Ready for new engineering challenges. Open to proposals for Full-Stack, Backend development, and systems architecture.",
-                footerStatus: "All Systems Operational"
-            }
-        };
-
-        // ==========================================
-        // 2. CORE APPLICATION LOGIC
-        // ==========================================
-        class App {
-            constructor() {
-                this.lang = 'pt';
-                this.init();
-            }
-
-            init() {
-                this.renderDynamicContent();
-                this.setupI18N();
-                this.setupUIBindings();
-                lucide.createIcons();
-            }
-
-            renderDynamicContent() {
-                // Render Timeline
-                const tlWrap = document.getElementById('timeline-wrapper');
-                tlWrap.innerHTML = DB.experience.map((job, i) => `
-                    <div class="relative pl-8 mb-12 gs-reveal-up opacity-0 transform translate-y-10 transition-all duration-700 ease-out" style="transition-delay: ${i * 100}ms">
-                        <div class="timeline-dot"></div>
-                        <div class="glass-panel p-6 rounded-2xl group hover:border-brand-500/50">
-                            <div class="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-2">
-                                <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-400 transition-colors">${job.role[this.lang]}</h3>
-                                <span class="font-mono text-xs text-brand-500 bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">${job.period[this.lang]}</span>
-                            </div>
-                            <h4 class="text-slate-400 font-medium mb-4">${job.company}</h4>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-6 font-light">${job.desc[this.lang]}</p>
-                            <div class="flex flex-wrap gap-2">
-                                ${job.tech.map(t => `<span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-1 rounded border border-slate-700">${t}</span>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-
-                // Render Skills
-                const skillsWrap = document.getElementById('tech-grid');
-                skillsWrap.innerHTML = DB.tech.map((category, i) => `
-                    <div class="glass-panel p-6 rounded-2xl flex flex-col gs-reveal-up" style="transition-delay: ${i * 100}ms">
-                        <h3 class="font-mono text-sm text-slate-400 mb-6 uppercase tracking-widest border-b border-surface-border pb-2">${category.cat}</h3>
-                        <div class="grid grid-cols-2 gap-4 flex-grow">
-                            ${category.items.map(item => `
-                                <div class="flex flex-col items-center justify-center gap-2 p-3 rounded-xl hover:bg-white/5 transition-colors group cursor-none">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${item.icon.split('-')[0]}/${item.icon}" alt="${item.name}" class="w-10 h-10 filter grayscale group-hover:grayscale-0 transition-all duration-300 group-hover:scale-110">
-                                    <span class="text-xs font-medium text-slate-500 group-hover:text-white transition-colors text-center">${item.name}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `).join('');
-
-                // Render Projects (Initial All)
-                this.renderProjects('all');
-                
-                // Re-init manual reveal observer for injected content
-                setTimeout(() => this.initScrollReveal(), 100);
-            }
-
-            renderProjects(filter) {
-                const projWrap = document.getElementById('projects-grid');
-                const filtered = filter === 'all' ? DB.projects : DB.projects.filter(p => p.category === filter);
-                
-                projWrap.innerHTML = filtered.map((p, i) => `
-                    <div class="glass-panel rounded-3xl p-6 flex flex-col h-full group gs-reveal-up opacity-0" style="animation: fadeUp 0.5s ease forwards ${i * 0.1}s">
-                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 mb-6 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300 relative z-10 shadow-[0_0_15px_rgba(249,115,22,0)] group-hover:shadow-[0_0_15px_rgba(249,115,22,0.5)]">
-                            <i data-lucide="${p.icon}"></i>
-                        </div>
-                        <h3 class="font-display text-xl font-bold mb-3 text-slate-200">${p.title[this.lang]}</h3>
-                        <p class="text-slate-400 text-sm mb-8 flex-grow leading-relaxed font-light">${p.desc[this.lang]}</p>
-                        <div class="flex items-center justify-between border-t border-surface-border pt-5 mt-auto">
-                            <div class="flex flex-wrap gap-2">
-                                ${p.tags.slice(0,3).map(tag => `<span class="text-[10px] font-mono text-brand-400 bg-brand-500/10 px-2 py-1 rounded border border-brand-500/20">${tag}</span>`).join('')}
-                            </div>
-                            <a href="${p.url}" target="_blank" class="w-10 h-10 rounded-full bg-surface border border-surface-border flex items-center justify-center text-slate-400 hover:text-white hover:bg-brand-500 hover:border-brand-500 transition-all interactive flex-shrink-0">
-                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                `).join('');
-                lucide.createIcons();
-            }
-
-            setupI18N() {
-                const langSel = document.getElementById('lang-selector');
-                langSel.addEventListener('change', (e) => {
-                    this.lang = e.target.value;
-                    const dict = I18N[this.lang];
-                    
-                    document.querySelectorAll('[data-lang]').forEach(el => {
-                        const key = el.getAttribute('data-lang');
-                        if(dict[key]) {
-                            // Check if glitch text
-                            if(el.classList.contains('glitch-text')) {
-                                el.setAttribute('data-text', dict[key]);
-                                el.innerHTML = dict[key];
-                            } else {
-                                el.innerHTML = dict[key];
-                            }
-                        }
-                    });
-                    this.renderDynamicContent(); // Re-render for dynamic parts
-                });
-            }
-
-            setupUIBindings() {
-                // Project Filters
-                const filters = document.querySelectorAll('.filter-btn');
-                filters.forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        filters.forEach(f => f.classList.remove('active'));
-                        e.target.classList.add('active');
-                        this.renderProjects(e.target.dataset.filter);
-                    });
-                });
-
-                // Form Handle
-                const form = document.getElementById('contactForm');
-                form.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const btnText = document.getElementById('btn-text');
-                    const icon = document.getElementById('btn-icon');
-                    const fb = document.getElementById('form-feedback');
-                    const msg = document.getElementById('feedback-msg');
-                    
-                    const ogText = btnText.innerText;
-                    btnText.innerText = "Executing Request...";
-                    icon.setAttribute('data-lucide', 'loader-2');
-                    icon.classList.add('animate-spin');
-                    lucide.createIcons();
-
-                    setTimeout(() => {
-                        form.reset();
-                        btnText.innerText = ogText;
-                        icon.setAttribute('data-lucide', 'send');
-                        icon.classList.remove('animate-spin');
-                        lucide.createIcons();
-                        
-                        fb.style.height = '70px';
-                        fb.style.opacity = '1';
-                        fb.classList.add('p-3', 'mt-4');
-                        
-                        setTimeout(() => {
-                            fb.style.height = '0';
-                            fb.style.opacity = '0';
-                            fb.classList.remove('p-3', 'mt-4');
-                        }, 5000);
-                    }, 1500);
-                });
-
-                // Mobile Menu
-                const menuBtn = document.getElementById('mobile-menu-btn');
-                const nav = document.querySelector('nav');
-                menuBtn.addEventListener('click', () => {
-                    nav.classList.toggle('hidden');
-                    nav.classList.toggle('absolute');
-                    nav.classList.toggle('top-16');
-                    nav.classList.toggle('left-6');
-                    nav.classList.toggle('right-6');
-                    nav.classList.toggle('flex-col');
-                });
-            }
-
-            initScrollReveal() {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if(entry.isIntersecting) {
-                            entry.target.classList.remove('opacity-0', 'translate-y-10');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.1 });
-
-                document.querySelectorAll('.gs-reveal-up').forEach(el => observer.observe(el));
-            }
-        }
-
-        // ==========================================
-        // 3. UX & ANIMATIONS ENGINE
-        // ==========================================
-        class UXManager {
-            constructor() {
-                this.cursorX = window.innerWidth / 2;
-                this.cursorY = window.innerHeight / 2;
-                this.init();
-            }
-
-            init() {
-                this.bootSequence();
-                if(window.matchMedia("(pointer: fine)").matches) {
-                    this.setupCustomCursor();
-                    this.setupMagneticElements();
-                }
-                this.setupScrollEffects();
-                this.initTerminalTyping();
-            }
-
-            bootSequence() {
-                const preloader = document.getElementById('preloader');
-                const lines = [
-                    "INIT SYSTEM: kernel module jvbm_core loaded.",
-                    "MOUNTING: virtual_dom on /dev/ui...",
-                    "STARTING: WebGL Physics Engine...",
-                    "LOADING: Skills matrix [Python, C#, JS, SQL]... OK",
-                    "ESTABLISHING: Secure connection to neural net...",
-                    "STATUS: Architecture stabilized. Ready for deploy."
-                ];
-                
-                let delay = 200;
-                lines.forEach((text, i) => {
-                    setTimeout(() => {
-                        const p = document.createElement('p');
-                        p.className = 'boot-line';
-                        p.innerText = `> ${text}`;
-                        preloader.appendChild(p);
-                        
-                        // Force reflow for transition
-                        void p.offsetWidth;
-                        p.classList.add('visible');
-                    }, delay);
-                    delay += Math.random() * 300 + 100;
-                });
-
-                // Finish Boot
-                setTimeout(() => {
-                    preloader.style.opacity = '0';
-                    setTimeout(() => preloader.remove(), 1000);
-                    // Trigger GSAP Initial Reveal
-                    this.triggerIntroAnimations();
-                }, delay + 500);
-            }
-
-            triggerIntroAnimations() {
-                gsap.registerPlugin(ScrollTrigger);
-                gsap.fromTo(".gs-reveal", 
-                    { y: 60, opacity: 0 }, 
-                    { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power4.out" }
-                );
-                gsap.fromTo(".gs-reveal-right", 
-                    { x: 100, opacity: 0 }, 
-                    { x: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.5 }
-                );
-            }
-
-            setupCustomCursor() {
-                window.addEventListener('mousemove', (e) => {
-                    document.documentElement.style.setProperty('--cursor-x', e.clientX + 'px');
-                    document.documentElement.style.setProperty('--cursor-y', e.clientY + 'px');
-                    
-                    // Smooth Ring follow
-                    const ring = document.getElementById('cursor-ring');
-                    if(ring) {
-                        ring.style.transform = `translate3d(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%), 0)`;
-                    }
-                });
-
-                document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
-                document.addEventListener('mouseup', () => document.body.classList.remove('cursor-click'));
-
-                // Delegate hover events
-                document.addEventListener('mouseover', (e) => {
-                    if(e.target.closest('.interactive, button, a, input, textarea, select')) {
-                        document.body.classList.add('cursor-hover');
-                    }
-                });
-                document.addEventListener('mouseout', (e) => {
-                    if(e.target.closest('.interactive, button, a, input, textarea, select')) {
-                        document.body.classList.remove('cursor-hover');
-                    }
-                });
-            }
-
-            setupMagneticElements() {
-                document.querySelectorAll('.magnetic-wrap').forEach(el => {
-                    el.addEventListener('mousemove', (e) => {
-                        const rect = el.getBoundingClientRect();
-                        const x = (e.clientX - rect.left - rect.width / 2) * 0.3;
-                        const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
-                        gsap.to(el.children[0], { x: x, y: y, duration: 0.3, ease: "power2.out" });
-                    });
-                    el.addEventListener('mouseleave', () => {
-                        gsap.to(el.children[0], { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
-                    });
-                });
-            }
-
-            setupScrollEffects() {
-                const nav = document.getElementById('navbar');
-                const prog = document.getElementById('progress-bar');
-                
-                window.addEventListener('scroll', () => {
-                    const y = window.scrollY;
-                    // Navbar blur
-                    if (y > 50) nav.classList.add('bg-black/80', 'backdrop-blur-xl', 'border-surface-border');
-                    else nav.classList.remove('bg-black/80', 'backdrop-blur-xl', 'border-surface-border');
-                    
-                    // Progress Bar
-                    const height = document.documentElement.scrollHeight - window.innerHeight;
-                    const scrolled = (y / height) * 100;
-                    prog.style.width = scrolled + '%';
-                }, { passive: true });
-
-                // Section Reveal (Generic)
-                gsap.utils.toArray('section').forEach(sec => {
-                    ScrollTrigger.create({
-                        trigger: sec,
-                        start: "top 80%",
-                        onEnter: () => sec.classList.add('in-view')
-                    });
-                });
-            }
-
-            initTerminalTyping() {
-                const term = document.getElementById('terminal-container');
-                const code = `/**
- * @class SoftwareArchitect
- * @extends Developer
- */
-class SoftwareArchitect {
-  constructor() {
-    this.name = "João Victor Barros";
-    this.role = "Backend & Systems Arch";
-    this.focus = ["Python", "C#", "Node"];
-  }
-
-  async buildInfrastructure() {
-    try {
-      const db = await SQL.optimize();
-      const api = await REST.deploy();
-      const ui = await React.render();
-      
-      return { status: 200, system: "Online" };
-    } catch (err) {
-      return Logger.fatal(err);
-    }
-  }
-}
-
-// Executing boot sequence...
-const jvbm = new SoftwareArchitect();
-jvbm.buildInfrastructure().then(console.log);`;
-                
-                let i = 0;
-                term.innerHTML = '';
-                // Add syntax highlighting dynamically
-                const typeChar = () => {
-                    if (i < code.length) {
-                        let char = code.charAt(i);
-                        if(char === '\n') char = '<br>';
-                        else if(char === ' ') char = '&nbsp;';
-                        
-                        term.innerHTML += char;
-                        
-                        // Scroll to bottom
-                        term.scrollTop = term.scrollHeight;
-                        i++;
-                        setTimeout(typeChar, Math.random() * 20 + 5);
-                    } else {
-                        // Apply basic syntax colors post-typing for performance
-                        let html = term.innerHTML;
-                        html = html.replace(/(class|constructor|async|await|try|catch|return|new|const)/g, '<span class="text-purple-400">$1</span>');
-                        html = html.replace(/("(.*?)")/g, '<span class="text-green-400">$1</span>');
-                        html = html.replace(/(console\.log|Logger\.fatal|SQL\.optimize|REST\.deploy|React\.render)/g, '<span class="text-blue-400">$1</span>');
-                        html = html.replace(/(this)/g, '<span class="text-red-400">$1</span>');
-                        term.innerHTML = html + '<span class="inline-block w-2 h-4 bg-brand-500 ml-1 translate-y-1 animate-pulse"></span>';
-                    }
-                };
-                setTimeout(typeChar, 2500); // Wait for boot screen
-            }
-        }
-
-        // ==========================================
-        // 4. WEBGL 3D ENGINE (THREE.JS GLOBAL NETWORK)
-        // ==========================================
-        class WebGLEngine {
-            constructor() {
-                this.canvas = document.getElementById('webgl-canvas');
-                this.scene = new THREE.Scene();
-                this.camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-                this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: false });
-                this.particles = null;
-                this.mouseX = 0;
-                this.mouseY = 0;
-                
-                this.init();
-            }
-
-            init() {
-                this.renderer.setSize(window.innerWidth, window.innerHeight);
-                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Perf limit
-                
-                this.camera.position.z = 200;
-
-                this.createParticleSphere();
-                this.bindEvents();
-                this.animate();
-            }
-
-            createParticleSphere() {
-                const particleCount = window.innerWidth < 768 ? 400 : 1000;
-                const geometry = new THREE.BufferGeometry();
-                const positions = new Float32Array(particleCount * 3);
-                const colors = new Float32Array(particleCount * 3);
-
-                const color1 = new THREE.Color('#f97316'); // Orange
-                const color2 = new THREE.Color('#5b21b6'); // Violet
-
-                for(let i = 0; i < particleCount; i++) {
-                    // Spherical distribution
-                    const theta = Math.random() * Math.PI * 2;
-                    const phi = Math.acos((Math.random() * 2) - 1);
-                    const radius = 100 + (Math.random() * 10); // slight variance
-
-                    const x = radius * Math.sin(phi) * Math.cos(theta);
-                    const y = radius * Math.sin(phi) * Math.sin(theta);
-                    const z = radius * Math.cos(phi);
-
-                    positions[i*3] = x;
-                    positions[i*3+1] = y;
-                    positions[i*3+2] = z;
-
-                    // Mix colors based on position
-                    const mixedColor = color1.clone().lerp(color2, (y + 100) / 200);
-                    colors[i*3] = mixedColor.r;
-                    colors[i*3+1] = mixedColor.g;
-                    colors[i*3+2] = mixedColor.b;
-                }
-
-                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-                geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-                const material = new THREE.PointsMaterial({
-                    size: 2,
-                    vertexColors: true,
-                    transparent: true,
-                    opacity: 0.6,
-                    blending: THREE.AdditiveBlending
-                });
-
-                this.particles = new THREE.Points(geometry, material);
-                
-                // Position sphere to the right on desktop, center-bottom on mobile
-                if (window.innerWidth > 1024) {
-                    this.particles.position.set(80, 0, 0);
-                } else {
-                    this.particles.position.set(0, -50, 0);
-                }
-
-                this.scene.add(this.particles);
-            }
-
-            bindEvents() {
-                window.addEventListener('resize', () => {
-                    this.camera.aspect = window.innerWidth / window.innerHeight;
-                    this.camera.updateProjectionMatrix();
-                    this.renderer.setSize(window.innerWidth, window.innerHeight);
-                    
-                    // Reposition based on screen
-                    if(this.particles) {
-                        if (window.innerWidth > 1024) this.particles.position.set(80, 0, 0);
-                        else this.particles.position.set(0, -50, 0);
-                    }
-                }, { passive: true });
-
-                window.addEventListener('mousemove', (e) => {
-                    // Normalized mouse coordinates (-1 to 1)
-                    this.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-                    this.mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-                }, { passive: true });
-            }
-
-            animate() {
-                requestAnimationFrame(this.animate.bind(this));
-
-                if(this.particles) {
-                    // Base Rotation
-                    this.particles.rotation.y += 0.002;
-                    this.particles.rotation.x += 0.001;
-
-                    // Mouse Interaction (Parallax & Tilt)
-                    const targetX = this.mouseX * 0.5;
-                    const targetY = this.mouseY * 0.5;
-
-                    this.particles.rotation.y += (targetX - this.particles.rotation.y) * 0.05;
-                    this.particles.rotation.x += (targetY - this.particles.rotation.x) * 0.05;
-                    
-                    // Camera subtle movement
-                    this.camera.position.x += (this.mouseX * 20 - this.camera.position.x) * 0.05;
-                    this.camera.position.y += (this.mouseY * 20 - this.camera.position.y) * 0.05;
-                    this.camera.lookAt(this.scene.position);
-                }
-
-                this.renderer.render(this.scene, this.camera);
-            }
-        }
-
-        // ==========================================
-        // 5. APPLICATION BOOTSTRAP
-        // ==========================================
-        document.addEventListener('DOMContentLoaded', () => {
-            // Add custom animation styles dynamically
-            const style = document.createElement('style');
-            style.innerHTML = `
-                @keyframes fadeUp {
-                    to { opacity: 1; transform: translateY(0); }
-                }
-            `;
-            document.head.appendChild(style);
-
-            // Initialize Modules
-            const app = new App();
-            const ux = new UXManager();
-            
-            // Init heavy WebGL after a slight delay to prioritize DOM rendering
-            setTimeout(() => {
-                const webgl = new WebGLEngine();
-            }, 500);
-        });
-    </script>
+  </footer>
 </body>
 </html>
