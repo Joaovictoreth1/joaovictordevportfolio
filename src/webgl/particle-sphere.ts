@@ -50,14 +50,19 @@ const createSphere = (count: number): Points => {
 
 /** Renders the background particle sphere. Returns false when WebGL is unavailable. */
 export const startParticleSphere = (canvas: HTMLCanvasElement, animate: boolean): boolean => {
+  // Probing first keeps three.js from logging a console error on devices without WebGL2.
+  const context = canvas.getContext('webgl2', {
+    alpha: true,
+    antialias: false,
+    powerPreference: 'low-power',
+  });
+  if (!context) {
+    canvas.remove();
+    return false;
+  }
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: 'low-power',
-    });
+    renderer = new WebGLRenderer({ canvas, context });
   } catch {
     canvas.remove();
     return false;
