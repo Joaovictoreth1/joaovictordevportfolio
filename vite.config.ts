@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import type { HtmlTagDescriptor } from 'vite';
 import { defineConfig, type Plugin } from 'vitest/config';
 import { renderNetlifyHeaders, securityHeaders } from './config/security-headers';
 
@@ -10,8 +11,34 @@ const netlifyHeaders = (): Plugin => ({
   },
 });
 
+const CRITICAL_FONT = /(?:inter|space-grotesk|fira-code|syne)-latin-wght-normal-[\w-]+\.woff2$/;
+
+/** Preloads the latin variable fonts used above the fold so the hero does not shift when they swap in. */
+const preloadCriticalFonts = (): Plugin => ({
+  name: 'preload-critical-fonts',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle }): HtmlTagDescriptor[] =>
+      Object.keys(bundle ?? {})
+        .filter((file) => CRITICAL_FONT.test(file))
+        .sort()
+        .map((file) => ({
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            href: `/${file}`,
+            as: 'font',
+            type: 'font/woff2',
+            crossorigin: '',
+          },
+          injectTo: 'head',
+        })),
+  },
+});
+
 export default defineConfig({
-  plugins: [netlifyHeaders()],
+  plugins: [netlifyHeaders(), preloadCriticalFonts()],
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
