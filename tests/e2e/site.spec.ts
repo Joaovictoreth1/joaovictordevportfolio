@@ -56,6 +56,38 @@ test('renders dynamic sections and a well-formed terminal', async ({ page }) => 
   await expect(terminal).not.toContainText('<span');
 });
 
+test('interactive shell runs commands, completes and drives the page', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'the terminal is a desktop-only element');
+  await open(page);
+  const shell = page.locator('#shell-input');
+  const output = page.locator('#shell-output');
+  await expect(output).toContainText(/(Type|Digite) 'help'/);
+
+  await shell.fill('pro');
+  await shell.press('Tab');
+  await expect(shell).toHaveValue('projects ');
+  await shell.press('Enter');
+  await expect(output.locator('a[href="https://dominozduels.com"]')).toBeVisible();
+
+  await shell.fill('lang en');
+  await shell.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(shell).toHaveAttribute('placeholder', 'type help');
+
+  await shell.press('ArrowUp');
+  await expect(shell).toHaveValue('lang en');
+  await shell.fill('open contact');
+  await shell.press('Enter');
+  await expect(page.locator('#contact-title')).toBeInViewport();
+
+  await shell.fill('clear');
+  await shell.press('Enter');
+  await expect(output).toBeEmpty();
+});
+
 test('switching language updates <html lang> and keeps the project filter', async ({ page }) => {
   await open(page);
   await page.locator('[data-filter="backend"]').click();

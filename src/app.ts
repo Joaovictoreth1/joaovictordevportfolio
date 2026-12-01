@@ -19,6 +19,7 @@ import { initContactForm } from './ui/contact-form';
 import { hydrateIcons } from './ui/icons';
 import { initMobileMenu } from './ui/navigation';
 import { renderProjects, renderTechStack, renderTimeline } from './ui/render';
+import { initShell } from './ui/shell';
 
 const isProjectFilter = (value: string | undefined): value is ProjectFilter =>
   value === 'all' || (PROJECT_CATEGORIES as readonly string[]).includes(value ?? '');
@@ -115,6 +116,19 @@ export const createApp = (
   hydrateIcons(doc);
   renderFilters();
   renderLanguage();
+
+  initShell(
+    requireElement('#shell-form', doc, HTMLFormElement),
+    requireElement('#shell-input', doc, HTMLInputElement),
+    requireElement('#shell-output', doc),
+    {
+      getLanguage: () => state.lang,
+      setLanguage,
+      navigate: (section) => {
+        doc.getElementById(section)?.scrollIntoView({ block: 'start' });
+      },
+    },
+  );
 
   return { state, setLanguage, setFilter };
 };

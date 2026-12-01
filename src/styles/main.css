@@ -195,6 +195,21 @@
   .terminal-caret {
     @apply ml-1 inline-block h-4 w-2 translate-y-1 bg-brand-500 animate-pulse;
   }
+  .terminal-shell {
+    @apply border-t border-white/10 bg-[#0b0f14] px-6 py-3 font-mono text-xs leading-relaxed;
+  }
+  .terminal-shell-output {
+    @apply max-h-28 overflow-y-auto whitespace-pre-wrap break-words;
+  }
+  .terminal-shell-prompt {
+    @apply mt-1 flex items-center gap-2 rounded px-1 -mx-1 focus-within:ring-1 focus-within:ring-brand-500/70;
+  }
+  .terminal-shell-input {
+    @apply min-w-0 flex-1 bg-transparent text-slate-100 caret-brand-500 outline-none placeholder:text-slate-500 focus-visible:ring-0;
+  }
+  .terminal-shell-run {
+    @apply rounded px-2 text-slate-400 transition-colors hover:text-brand-400 focus-visible:text-brand-400 focus-visible:outline-none;
+  }
   .terminal-tilt {
     transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
     transition: transform 0.7s;

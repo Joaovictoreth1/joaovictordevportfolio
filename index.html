@@ -294,9 +294,44 @@
                 >
               </div>
               <pre
-                class="h-[400px] overflow-hidden bg-[#0d1117] p-6 font-mono text-sm leading-relaxed whitespace-pre-wrap text-slate-300"
+                class="h-[340px] overflow-hidden bg-[#0d1117] p-6 font-mono text-sm leading-relaxed whitespace-pre-wrap text-slate-300"
                 id="terminal-container"
               ></pre>
+              <div class="terminal-shell">
+                <div
+                  id="shell-output"
+                  class="terminal-shell-output"
+                  role="log"
+                  aria-live="polite"
+                  data-i18n-attr="aria-label:shellOutputLabel"
+                  aria-label="Saída do terminal"
+                ></div>
+                <form id="shell-form" class="terminal-shell-prompt" autocomplete="off">
+                  <label for="shell-input" class="sr-only" data-i18n="shellLabel"
+                    >Comando do terminal</label
+                  >
+                  <span class="text-brand-500" aria-hidden="true">jvbm@portfolio:~$</span>
+                  <input
+                    id="shell-input"
+                    name="command"
+                    type="text"
+                    class="terminal-shell-input"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    enterkeyhint="send"
+                    placeholder="digite help"
+                    data-i18n-attr="placeholder:shellPlaceholder"
+                  />
+                  <button
+                    type="submit"
+                    class="terminal-shell-run"
+                    aria-label="Executar comando"
+                    data-i18n-attr="aria-label:shellRun"
+                  >
+                    <span aria-hidden="true">↵</span>
+                  </button>
+                </form>
+              </div>
             </figure>
           </div>
         </div>
