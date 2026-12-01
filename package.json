@@ -2,7 +2,7 @@
   "name": "joaovictordevportfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio of João Victor Barros das Merces: static single-page site built with Vite, TypeScript, Tailwind CSS, GSAP and Three.js.",
+  "description": "Portfolio of Jo\u00e3o Victor Barros das Merces: static single-page site built with Vite, TypeScript, Tailwind CSS, GSAP and Three.js.",
   "type": "module",
   "engines": {
     "node": ">=22.22.0"
@@ -18,7 +18,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run test:e2e"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run test:e2e",
+    "test:lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@fontsource-variable/fira-code": "5.3.0",
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.15.1",
     "@playwright/test": "1.65.1",
     "@types/node": "24.19.4",
     "@types/three": "0.187.0",
