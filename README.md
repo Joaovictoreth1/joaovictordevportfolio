@@ -20,6 +20,26 @@ GitHub avatar.
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  subgraph Build["npm run build (Vite)"]
+    HTML[index.html / 404.html] --> Bundle[Hashed JS/CSS/fonts/SVGs]
+    TS[src/**/*.ts] --> Bundle
+    Headers[config/security-headers.ts] --> HF[dist/_headers]
+  end
+  subgraph Browser
+    Main[main.ts] --> App[app.ts state: lang + filter]
+    App --> I18n[i18n dictionaries]
+    App --> Render[ui/render: DOM nodes only]
+    App --> Form[ui/contact-form]
+    Main -. idle import .-> WebGL[webgl/particle-sphere]
+  end
+  Bundle --> CDN[(Netlify CDN)]
+  HF --> CDN
+  CDN --> Browser
+  Form -- "POST / (urlencoded)" --> Forms[(Netlify Forms)]
+```
+
 ```
 index.html, 404.html     Static markup with data-i18n hooks and the Netlify form
 config/security-headers  CSP and security headers (emitted to dist/_headers and used by preview)
@@ -39,6 +59,17 @@ Design rules:
 - Language changes update `<html lang>`, title and description, persist to `localStorage`, and keep
   the active project filter.
 - `prefers-reduced-motion` disables the boot delay, GSAP intro, custom cursor and WebGL animation.
+
+## Key technical decisions
+
+| Decision                                          | Why                                                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Compile Tailwind and bundle every dependency      | Removes runtime CDNs, so the CSP can be `script-src 'self'` with no `unsafe-*`                                     |
+| One typed source for security headers             | `dist/_headers` and `vite preview` share it, so the e2e tests check the headers that ship                          |
+| Build the DOM with `h()` and `textContent`        | No user or generated string reaches `innerHTML`, which closes off XSS and the old terminal markup corruption       |
+| Netlify Forms over a custom backend               | A static site needs no server; a honeypot and validation cut spam, and success is shown only after a 2xx           |
+| Load three.js on idle and fall back without WebGL | Its 131 KB (gzip) chunk stays off the critical path; the page works when WebGL is unavailable or motion is reduced |
+| Coverage gates of 90/85/90/90                     | CI fails when logic lands untested                                                                                 |
 
 ## Getting started
 
