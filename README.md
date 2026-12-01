@@ -15,8 +15,8 @@ Bilingual (pt-BR / en) single-page portfolio, served as a static site on Netlify
 | Quality | ESLint (typescript-eslint strict), Prettier, html-validate              |
 | Tests   | Vitest + jsdom (unit), Playwright + axe-core (end-to-end)               |
 
-No third-party script, style or font is loaded at runtime; the only external origin is the
-GitHub avatar.
+No third-party script, style, font or image is loaded at runtime; every asset is served from
+the site's own origin.
 
 ## Architecture
 
@@ -71,6 +71,24 @@ Design rules:
 | Load three.js on idle and fall back without WebGL | Its 131 KB (gzip) chunk stays off the critical path; the page works when WebGL is unavailable or motion is reduced |
 | Coverage gates of 90/85/90/90                     | CI fails when logic lands untested                                                                                 |
 
+## Interactive terminal
+
+The hero terminal accepts commands once the intro finishes typing: `help`, `whoami`, `projects`, `skills`, `experience`, `contact`, `open <section>`, `lang <pt|en>` and `clear`. ArrowUp/ArrowDown walk the history and Tab completes commands and arguments. `runCommand` in `src/ui/shell.ts` is pure: it returns output lines plus an effect (navigate, switch language, clear) that the DOM layer applies, so every command is unit tested without a browser.
+
+## Lighthouse
+
+CI runs three Lighthouse passes against the production preview and fails below 90 performance or 95 accessibility, best practices or SEO. Local median (mobile emulation, Chromium 1255):
+
+| Metric                   | Before (`main`) | After  |
+| ------------------------ | --------------- | ------ |
+| Performance              | 65              | 98     |
+| Accessibility            | 71              | 100    |
+| Best practices           | 96              | 100    |
+| SEO                      | 100             | 100    |
+| First Contentful Paint   | 4.4 s           | 1.2 s  |
+| Largest Contentful Paint | 6.1 s           | 2.2 s  |
+| Transfer size            | 1,049 KB        | 367 KB |
+
 ## Getting started
 
 Requires Node 24 (see `.nvmrc`).
@@ -84,18 +102,19 @@ No environment variables are needed.
 
 ## Scripts
 
-| Command                 | What it does                                           |
-| ----------------------- | ------------------------------------------------------ |
-| `npm run dev`           | Vite dev server                                        |
-| `npm run build`         | Typecheck and production build into `dist/`            |
-| `npm run preview`       | Serve `dist/` on :4173 with the production headers     |
-| `npm run lint`          | ESLint (zero warnings) and html-validate               |
-| `npm run typecheck`     | `tsc --noEmit`                                         |
-| `npm run format:check`  | Prettier check (`npm run format` to fix)               |
-| `npm test`              | Unit tests                                             |
-| `npm run test:coverage` | Unit tests with coverage gates (90% lines, 85% branch) |
-| `npm run test:e2e`      | Playwright against `npm run preview` (build first)     |
-| `npm run check`         | Everything above, in CI order                          |
+| Command                   | What it does                                           |
+| ------------------------- | ------------------------------------------------------ |
+| `npm run dev`             | Vite dev server                                        |
+| `npm run build`           | Typecheck and production build into `dist/`            |
+| `npm run preview`         | Serve `dist/` on :4173 with the production headers     |
+| `npm run lint`            | ESLint (zero warnings) and html-validate               |
+| `npm run typecheck`       | `tsc --noEmit`                                         |
+| `npm run format:check`    | Prettier check (`npm run format` to fix)               |
+| `npm test`                | Unit tests                                             |
+| `npm run test:coverage`   | Unit tests with coverage gates (90% lines, 85% branch) |
+| `npm run test:e2e`        | Playwright against `npm run preview` (build first)     |
+| `npm run test:lighthouse` | Lighthouse CI against `npm run preview` (build first)  |
+| `npm run check`           | Everything above except Lighthouse, in CI order        |
 
 First Playwright run: `npx playwright install chromium`.
 
