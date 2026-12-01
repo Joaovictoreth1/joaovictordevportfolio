@@ -21,7 +21,7 @@
       content="Engenharia orientada a soluções. Construindo arquiteturas resilientes e interfaces de alta performance."
     />
     <meta property="og:url" content="https://joaovictordevportfolio.online/" />
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/205098315?v=4" />
+    <meta property="og:image" content="https://joaovictordevportfolio.online/og-avatar.jpg" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary" />
@@ -33,7 +33,7 @@
         "name": "João Victor Barros das Merces",
         "jobTitle": "Software Engineer",
         "url": "https://joaovictordevportfolio.online/",
-        "image": "https://avatars.githubusercontent.com/u/205098315?v=4",
+        "image": "https://joaovictordevportfolio.online/og-avatar.jpg",
         "email": "mailto:joaovictor.business2005@gmail.com",
         "sameAs": [
           "https://github.com/Joaovictoreth1",
@@ -368,16 +368,34 @@
                 class="absolute inset-0 z-10 bg-gradient-to-br from-brand-500/30 to-brand-accent/30 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 aria-hidden="true"
               ></div>
-              <img
-                src="https://avatars.githubusercontent.com/u/205098315?v=4"
-                alt="Foto de João Victor Barros"
-                data-i18n-attr="alt:avatarAlt"
-                width="460"
-                height="460"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full rounded-[1.5rem] object-cover contrast-125 grayscale-[50%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
-              />
+              <picture class="contents">
+                <source
+                  type="image/avif"
+                  srcset="
+                    /src/assets/avatar/avatar-230.avif 230w,
+                    /src/assets/avatar/avatar-460.avif 460w
+                  "
+                  sizes="(min-width: 768px) 30vw, 90vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    /src/assets/avatar/avatar-230.webp 230w,
+                    /src/assets/avatar/avatar-460.webp 460w
+                  "
+                  sizes="(min-width: 768px) 30vw, 90vw"
+                />
+                <img
+                  src="/src/assets/avatar/avatar-460.jpg"
+                  alt="Foto de João Victor Barros"
+                  data-i18n-attr="alt:avatarAlt"
+                  width="460"
+                  height="460"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full rounded-[1.5rem] object-cover contrast-125 grayscale-[50%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                />
+              </picture>
             </div>
 
             <div

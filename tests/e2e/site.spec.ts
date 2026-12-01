@@ -39,9 +39,7 @@ test('loads cleanly under the production CSP with security headers', async ({ pa
       .map((entry) => entry.name)
       .filter((url) => new URL(url).origin !== location.origin),
   );
-  expect(
-    external.filter((url) => !url.startsWith('https://avatars.githubusercontent.com')),
-  ).toEqual([]);
+  expect(external).toEqual([]);
   expect(problems).toEqual([]);
 });
 
