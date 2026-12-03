@@ -657,8 +657,8 @@
                             
                             <div class="flex items-center justify-between mb-8 pb-4 border-b border-surface-border/50">
                                 <div class="flex items-center gap-3 font-mono text-sm text-slate-400">
-                                    <span class="text-green-400 font-bold bg-green-400/10 px-2 py-0.5 rounded">POST</span> 
-                                    <span>/api/v1/contact</span>
+                                    <span class="text-brand-400 font-bold bg-brand-500/10 px-2 py-0.5 rounded">EMAIL</span>
+                                    <span>Rascunho / Draft</span>
                                 </div>
                                 <div class="flex gap-1.5">
                                     <div class="w-3 h-3 rounded-full bg-slate-700"></div>
@@ -666,32 +666,26 @@
                                 </div>
                             </div>
                             
+                            <p class="mb-5 text-sm text-slate-300">O envio é feito no seu aplicativo de e-mail. / Send from your email app.</p>
                             <form id="contactForm" class="space-y-6">
                                 <div class="space-y-2">
-                                    <label class="text-xs font-mono text-slate-500">payload.name</label>
+                                    <label for="frmName" class="text-xs font-mono text-slate-500">payload.name</label>
                                     <input type="text" id="frmName" required placeholder="String" class="interactive w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 font-sans text-base focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-slate-600">
                                 </div>
                                 <div class="space-y-2">
-                                    <label class="text-xs font-mono text-slate-500">payload.email</label>
+                                    <label for="frmEmail" class="text-xs font-mono text-slate-500">payload.email</label>
                                     <input type="email" id="frmEmail" required placeholder="String (Format: Email)" class="interactive w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 font-sans text-base focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-slate-600">
                                 </div>
                                 <div class="space-y-2">
-                                    <label class="text-xs font-mono text-slate-500">payload.message</label>
+                                    <label for="frmMsg" class="text-xs font-mono text-slate-500">payload.message</label>
                                     <textarea required id="frmMsg" rows="4" placeholder="String (Max: 1000 chars)" class="interactive w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 font-sans text-base focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-slate-600 resize-none"></textarea>
                                 </div>
                                 <button type="submit" class="interactive magnetic-wrap w-full mt-4">
                                     <div class="w-full bg-white hover:bg-slate-200 text-slate-950 font-bold py-4 rounded-xl transition-colors flex items-center justify-center gap-2 group">
-                                        <span id="btn-text">await sendRequest()</span>
-                                        <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 transition-transform" id="btn-icon"></i>
+                                        <span>Abrir e-mail / Open email</span>
+                                        <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                                     </div>
                                 </button>
-                                <!-- Form Feedback Terminal -->
-                                <div id="form-feedback" class="h-0 overflow-hidden opacity-0 transition-all duration-300 rounded-xl bg-[#0d1117] border border-green-500/30 p-0 font-mono text-xs">
-                                    <div class="p-3 text-green-400">
-                                        > <span class="text-slate-400">Status 200 OK</span><br>
-                                        > <span id="feedback-msg">Response: Mensagem recebida. Retornarei em breve.</span>
-                                    </div>
-                                </div>
                             </form>
                         </div>
 
@@ -1009,34 +1003,11 @@
                 const form = document.getElementById('contactForm');
                 form.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const btnText = document.getElementById('btn-text');
-                    const icon = document.getElementById('btn-icon');
-                    const fb = document.getElementById('form-feedback');
-                    const msg = document.getElementById('feedback-msg');
-                    
-                    const ogText = btnText.innerText;
-                    btnText.innerText = "Executing Request...";
-                    icon.setAttribute('data-lucide', 'loader-2');
-                    icon.classList.add('animate-spin');
-                    lucide.createIcons();
-
-                    setTimeout(() => {
-                        form.reset();
-                        btnText.innerText = ogText;
-                        icon.setAttribute('data-lucide', 'send');
-                        icon.classList.remove('animate-spin');
-                        lucide.createIcons();
-                        
-                        fb.style.height = '70px';
-                        fb.style.opacity = '1';
-                        fb.classList.add('p-3', 'mt-4');
-                        
-                        setTimeout(() => {
-                            fb.style.height = '0';
-                            fb.style.opacity = '0';
-                            fb.classList.remove('p-3', 'mt-4');
-                        }, 5000);
-                    }, 1500);
+                    const name = document.getElementById('frmName').value;
+                    const email = document.getElementById('frmEmail').value;
+                    const message = document.getElementById('frmMsg').value;
+                    const body = encodeURIComponent(`${message}\r\n\r\n${name} <${email}>`);
+                    window.location.href = `mailto:joaovictor.business2005@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio&body=${body}`;
                 });
 
                 // Mobile Menu
